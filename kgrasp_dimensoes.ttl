@@ -1,0 +1,58 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix kgrasp: <http://cos.ufrj.br/kgrasp/games#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+# ============================================================
+# Ontology Declaration
+# ============================================================
+
+<http://cos.ufrj.br/kgrasp/games/dimensoes>
+    a owl:Ontology ;
+    rdfs:label   "K-GRASP Dimensoes Ontology"@pt ;
+    rdfs:comment "Instancias fixas das dimensoes da ontologia K-GRASP."@pt .
+
+# ============================================================
+# Fixed Dimensao Instances (8 canonical dimensions)
+# ============================================================
+
+kgrasp:Produto
+    a kgrasp:Dimensao ;
+    rdfs:label   "Produto"@pt ;
+    rdfs:comment "Dimensão relacionada ao produto final, mecânicas e design do jogo."@pt .
+
+kgrasp:Organizacao
+    a kgrasp:Dimensao ;
+    rdfs:label   "Organização"@pt ;
+    rdfs:comment "Dimensão relacionada à estrutura organizacional, processos e gestão."@pt .
+
+kgrasp:Desenvolvimento
+    a kgrasp:Dimensao ;
+    rdfs:label   "Desenvolvimento"@pt ;
+    rdfs:comment "Dimensão relacionada ao processo técnico de desenvolvimento de software."@pt .
+
+kgrasp:Equipe
+    a kgrasp:Dimensao ;
+    rdfs:label   "Equipe"@pt ;
+    rdfs:comment "Dimensão relacionada à equipe, habilidades e dinâmicas interpessoais."@pt .
+
+kgrasp:Recurso
+    a kgrasp:Dimensao ;
+    rdfs:label   "Recurso"@pt ;
+    rdfs:comment "Dimensão relacionada a recursos financeiros, de tempo e materiais."@pt .
+
+kgrasp:Marketing
+    a kgrasp:Dimensao ;
+    rdfs:label   "Marketing"@pt ;
+    rdfs:comment "Dimensão relacionada a estratégias de marketing, divulgação e alcance de mercado."@pt .
+
+kgrasp:ContextoDocumental
+    a kgrasp:Dimensao ;
+    rdfs:label   "Contexto Documental"@pt ;
+    rdfs:comment "Dimensão relacionada aos metadados e contexto documental do projeto."@pt .
+
+kgrasp:FundamentacaoOntologica
+    a kgrasp:Dimensao ;
+    rdfs:label   "Fundamentação Ontológica"@pt ;
+    rdfs:comment "Dimensão relacionada aos fundamentos ontológicos e modelagem formal (UFO)."@pt .
