@@ -1,0 +1,76 @@
+@prefix : <https://raw.githubusercontent.com/Maximiliansabino/postmortem-games-ontology/main/ontologia_postmortem_jogos_br.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://raw.githubusercontent.com/Maximiliansabino/postmortem-games-ontology/main/ontologia_postmortem_jogos_br.owl#> a owl:Ontology ;
+    rdfs:label "Ontologia de Post-Mortem de Jogos BR" ;
+    rdfs:comment "Ontologia formal para análise de post-mortems de jogos brasileiros."@pt , "Formal ontology for post-mortem analysis of Brazilian games."@en .
+
+# Object Properties
+:causa a owl:ObjectProperty ; rdfs:label "causa"@pt ; rdfs:comment "Causa um efeito."@pt .
+:mitiga a owl:ObjectProperty ; rdfs:label "mitiga"@pt ; rdfs:comment "Mitiga um problema."@pt .
+:afeta a owl:ObjectProperty ; rdfs:label "afeta"@pt ; rdfs:comment "Afeta um artefato."@pt .
+:possui a owl:ObjectProperty ; rdfs:label "possui"@pt .
+:desenvolvidoPor a owl:ObjectProperty ; rdfs:label "desenvolvidoPor"@pt .
+:lançadoEm a owl:ObjectProperty ; rdfs:label "lançadoEm"@pt .
+:parteDe a owl:ObjectProperty ; rdfs:label "parteDe"@pt .
+:relacionadoA a owl:ObjectProperty ; rdfs:label "relacionadoA"@pt .
+:resolve a owl:ObjectProperty ; rdfs:label "resolve"@pt .
+:temComponente a owl:ObjectProperty ; rdfs:label "temComponente"@pt .
+:éInstânciaDe a owl:ObjectProperty ; rdfs:label "éInstânciaDe"@pt .
+:precede a owl:ObjectProperty ; rdfs:label "precede"@pt .
+:segue a owl:ObjectProperty ; rdfs:label "segue"@pt .
+:contém a owl:ObjectProperty ; rdfs:label "contém"@pt .
+:resultaEm a owl:ObjectProperty ; rdfs:label "resultaEm"@pt .
+
+# Classes (Hierarchy partially modeled)
+:Agente a owl:Class .
+:Artefato a owl:Class .
+:Vulnerabilidade a owl:Class .
+:AçãoErrada a owl:Class .
+:Falha a owl:Class .
+:Endurant a owl:Class .
+:Perdurant a owl:Class .
+:Moment a owl:Class .
+:Disposition a owl:Class .
+:Processo a owl:Class ; rdfs:subClassOf :Perdurant .
+:Evento a owl:Class ; rdfs:subClassOf :Perdurant .
+:Situação a owl:Class .
+:Decisão a owl:Class .
+:Tarefa a owl:Class .
+:Estúdio a owl:Class ; rdfs:subClassOf :Agente .
+:Desenvolvedor a owl:Class ; rdfs:subClassOf :Agente .
+:Jogo a owl:Class ; rdfs:subClassOf :Artefato .
+:CódigoFonte a owl:Class ; rdfs:subClassOf :Artefato .
+:Bug a owl:Class ; rdfs:subClassOf :Falha .
+:Atraso a owl:Class ; rdfs:subClassOf :Falha .
+:MáComunicação a owl:Class ; rdfs:subClassOf :AçãoErrada .
+:MáGestão a owl:Class ; rdfs:subClassOf :AçãoErrada .
+:Ferramenta a owl:Class .
+:Engine a owl:Class ; rdfs:subClassOf :Ferramenta .
+:Plataforma a owl:Class .
+:RecursoFinanceiro a owl:Class .
+:Deadline a owl:Class .
+:Documento a owl:Class .
+:PostMortem a owl:Class ; rdfs:subClassOf :Documento .
+:LiçãoAprendida a owl:Class .
+:Estratégia a owl:Class .
+:Risco a owl:Class .
+:Mitigação a owl:Class .
+:Impacto a owl:Class .
+:Feedback a owl:Class .
+:Lançamento a owl:Class .
+:Marketing a owl:Class .
+:Planejamento a owl:Class .
+:Testes a owl:Class .
+:QA a owl:Class .
+:Design a owl:Class .
+:Artigo a owl:Class .
+
+# Individuals (5)
+:JogoX a :Jogo ; :desenvolvidoPor :EstudioY .
+:EstudioY a :Estúdio .
+:BugCritico a :Bug ; :afeta :JogoX .
+:MáGestãoAlpha a :MáGestão ; :causa :BugCritico .
+:DocumentoPM1 a :PostMortem ; :relacionadoA :JogoX .
