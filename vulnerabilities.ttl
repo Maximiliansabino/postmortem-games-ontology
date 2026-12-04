@@ -1,0 +1,224 @@
+# ---------------------------------------------------------------
+# Vulnerabilities instantiated from the corpus.
+# Each individual was manually reviewed and validated against the
+# source post-mortem: the description records the latent condition
+# that pre-existed the failure, not the failure itself.
+# ---------------------------------------------------------------
+@prefix pmgbr: <https://w3id.org/ontopostmortembr#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+
+pmgbr:Vuln_Hungrymons a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "A ausência de GDD e de planejamento formal" ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_Hungrymons ;
+    pmgbr:reportedIn pmgbr:PM_Hungrymons .
+
+pmgbr:Vuln_FamilyDinner a pmgbr:TeamVulnerability ;
+    pmgbr:description "Desenvolvedora solo e inexperiente acumulando as funções de programação, texto, divulgação e lançamento." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:causes pmgbr:Failure_FamilyDinner ;
+    pmgbr:reportedIn pmgbr:PM_FamilyDinner .
+
+pmgbr:Vuln_BaldTheViking a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "Ausência de prototipação das mecânicas antes da implementação." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_BaldTheViking ;
+    pmgbr:reportedIn pmgbr:PM_BaldTheViking .
+
+pmgbr:Vuln_Terremoto a pmgbr:TeamVulnerability ;
+    pmgbr:description "Inexperiência da equipe com a engine utilizada." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:causes pmgbr:Failure_Terremoto ;
+    pmgbr:reportedIn pmgbr:PM_Terremoto .
+
+pmgbr:Vuln_MagikBottles a pmgbr:ResourceVulnerability ;
+    pmgbr:description "Disponibilidade limitada da equipe devido à manutenção de empregos paralelos." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:causes pmgbr:Failure_MagikBottles ;
+    pmgbr:reportedIn pmgbr:PM_MagikBottles .
+
+pmgbr:Vuln_BlackWater a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "Escopo inicialmente superdimensionado para o prazo de 12 semanas." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_BlackWater ;
+    pmgbr:reportedIn pmgbr:PM_BlackWater .
+
+pmgbr:Vuln_FruitsInc a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "Ausência de planejamento prévio do tutorial e da localização do jogo para outros idiomas." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_FruitsInc ;
+    pmgbr:reportedIn pmgbr:PM_FruitsInc .
+
+pmgbr:Vuln_HueShark a pmgbr:TeamVulnerability ;
+    pmgbr:description "Composição inadequada da equipe (membros sem capacidade/motivação)" ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:causes pmgbr:Failure_HueShark ;
+    pmgbr:reportedIn pmgbr:PM_HueShark .
+
+pmgbr:Vuln_HappyStar a pmgbr:MarketingVulnerability ;
+    pmgbr:description "Ausência de estratégia de marketing definida antes do lançamento." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Marketing ;
+    pmgbr:causes pmgbr:Failure_HappyStar ;
+    pmgbr:reportedIn pmgbr:PM_HappyStar .
+
+pmgbr:Vuln_ComeOnRio a pmgbr:ResourceVulnerability ;
+    pmgbr:description "Limitações financeiras durante um desenvolvimento realizado individualmente." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:causes pmgbr:Failure_ComeOnRio ;
+    pmgbr:reportedIn pmgbr:PM_ComeOnRio .
+
+pmgbr:Vuln_Insect a pmgbr:TeamVulnerability ;
+    pmgbr:description "Inexperiência da equipe com a engine Unity." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:causes pmgbr:Failure_Insect ;
+    pmgbr:reportedIn pmgbr:PM_Insect .
+
+pmgbr:Vuln_SuperFluffyForce a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "Escopo incompatível com a restrição temporal de 12 semanas." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_SuperFluffyForce ;
+    pmgbr:reportedIn pmgbr:PM_SuperFluffyForce .
+
+pmgbr:Vuln_IraDeDraco a pmgbr:TechnicalVulnerability ;
+    pmgbr:description "Complexidade técnica do desenvolvimento de um infinite runner em Construct 2." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:causes pmgbr:Failure_IraDeDraco ;
+    pmgbr:reportedIn pmgbr:PM_IraDeDraco .
+
+pmgbr:Vuln_TheLastDemon a pmgbr:ResourceVulnerability ;
+    pmgbr:description "Disponibilidade de apenas 10 dias para o desenvolvimento do jogo." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:causes pmgbr:Failure_TheLastDemon ;
+    pmgbr:reportedIn pmgbr:PM_TheLastDemon .
+
+pmgbr:Vuln_OlymPlanets a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "Escopo inicialmente superdimensionado para a janela de 72 horas da game jam." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_OlymPlanets ;
+    pmgbr:reportedIn pmgbr:PM_OlymPlanets .
+
+pmgbr:Vuln_PequenosMonstros a pmgbr:ResourceVulnerability ;
+    pmgbr:description "Limitações de tempo do formato acadêmico para um jogo educativo de matemática" ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:causes pmgbr:Failure_PequenosMonstros ;
+    pmgbr:reportedIn pmgbr:PM_PequenosMonstros .
+
+pmgbr:Vuln_CallOfCoronga a pmgbr:TechnicalVulnerability ;
+    pmgbr:description "Tempo elevado de geração das builds, de aproximadamente 15 minutos, reduzindo a agilidade dos testes." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:causes pmgbr:Failure_CallOfCoronga ;
+    pmgbr:reportedIn pmgbr:PM_CallOfCoronga .
+
+pmgbr:Vuln_HeroesOfAndromeda a pmgbr:TeamVulnerability ;
+    pmgbr:description "Indisponibilidade de horário de um integrante-chave da equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:causes pmgbr:Failure_HeroesOfAndromeda ;
+    pmgbr:reportedIn pmgbr:PM_HeroesOfAndromeda .
+
+pmgbr:Vuln_WheresMyHelmet a pmgbr:TeamVulnerability ;
+    pmgbr:description "Inexperiência da equipe no gênero do jogo e na plataforma utilizada." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:causes pmgbr:Failure_WheresMyHelmet ;
+    pmgbr:reportedIn pmgbr:PM_WheresMyHelmet .
+
+pmgbr:Vuln_Deathfense a pmgbr:TechnicalVulnerability ;
+    pmgbr:description "Limitação da versão gratuita do Construct 2 a 100 eventos." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:causes pmgbr:Failure_Deathfense ;
+    pmgbr:reportedIn pmgbr:PM_Deathfense .
+
+pmgbr:Vuln_IAmTimeBomb a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "Escopo planejado com margem insuficiente para o ciclo de 48 horas da game jam." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_IAmTimeBomb ;
+    pmgbr:reportedIn pmgbr:PM_IAmTimeBomb .
+
+pmgbr:Vuln_NoMathCards a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "Ausência de GDD definido antes da prototipação e dos testes iniciais." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_NoMathCards ;
+    pmgbr:reportedIn pmgbr:PM_NoMathCards .
+
+pmgbr:Vuln_ComboNuts a pmgbr:ResourceVulnerability ;
+    pmgbr:description "Disponibilidade e dedicação variáveis da equipe ao longo do projeto." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:causes pmgbr:Failure_ComboNuts ;
+    pmgbr:reportedIn pmgbr:PM_ComboNuts .
+
+pmgbr:Vuln_SouSustentavel a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "Subestimação do esforço necessário para a produção das imagens e da arte." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_SouSustentavel ;
+    pmgbr:reportedIn pmgbr:PM_SouSustentavel .
+
+pmgbr:Vuln_TeharthPrologue a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "Instabilidade dos requisitos, com mudanças frequentes ao longo do projeto." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_TeharthPrologue ;
+    pmgbr:reportedIn pmgbr:PM_TeharthPrologue .
+
+pmgbr:Vuln_LittleRedRunningHood a pmgbr:MarketingVulnerability ;
+    pmgbr:description "Baixa visibilidade do jogo no período de lançamento." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Marketing ;
+    pmgbr:causes pmgbr:Failure_LittleRedRunningHood ;
+    pmgbr:reportedIn pmgbr:PM_LittleRedRunningHood .
+
+pmgbr:Vuln_ComicSans a pmgbr:ResourceVulnerability ;
+    pmgbr:description "Disponibilidade de tempo insuficiente para implementar todo o conteúdo planejado." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:causes pmgbr:Failure_ComicSans ;
+    pmgbr:reportedIn pmgbr:PM_ComicSans .
+
+pmgbr:Vuln_CatFly a pmgbr:ResourceVulnerability ;
+    pmgbr:description "Ausência de recursos financeiros destinados à publicidade." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:causes pmgbr:Failure_CatFly ;
+    pmgbr:reportedIn pmgbr:PM_CatFly .
+
+pmgbr:Vuln_TrioAdventures a pmgbr:TeamVulnerability ;
+    pmgbr:description "Conhecimento insuficiente das capacidades reais da equipe para dimensionar o escopo e os prazos." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:causes pmgbr:Failure_TrioAdventures ;
+    pmgbr:reportedIn pmgbr:PM_TrioAdventures .
+
+pmgbr:Vuln_FantasyGalaxy a pmgbr:TeamVulnerability ;
+    pmgbr:description "Fazer tudo sozinho" ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:causes pmgbr:Failure_FantasyGalaxy ;
+    pmgbr:reportedIn pmgbr:PM_FantasyGalaxy .
+
+pmgbr:Vuln_RGBNinja a pmgbr:MarketingVulnerability ;
+    pmgbr:description "Ausência de estratégia de marketing estruturada, com divulgação restrita a Twitter e Facebook." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Marketing ;
+    pmgbr:causes pmgbr:Failure_RGBNinja ;
+    pmgbr:reportedIn pmgbr:PM_RGBNinja .
+
+pmgbr:Vuln_DontLookBack a pmgbr:TeamVulnerability ;
+    pmgbr:description "Inexperiência da equipe com as ferramentas de desenvolvimento." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:causes pmgbr:Failure_DontLookBack ;
+    pmgbr:reportedIn pmgbr:PM_DontLookBack .
+
+pmgbr:Vuln_Distopia a pmgbr:TeamVulnerability ;
+    pmgbr:description "Falhas de comunicação e desmotivação da equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:causes pmgbr:Failure_Distopia ;
+    pmgbr:reportedIn pmgbr:PM_Distopia .
+
+pmgbr:Vuln_Interceptadores a pmgbr:ResourceVulnerability ;
+    pmgbr:description "Dependência de acesso ao ambiente escolar para realizar testes iterativos das versões em realidade virtual." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:causes pmgbr:Failure_Interceptadores ;
+    pmgbr:reportedIn pmgbr:PM_Interceptadores .
+
+pmgbr:Vuln_JogoValoresEticos a pmgbr:TechnicalVulnerability ;
+    pmgbr:description "Complexidade de converter conteúdo de ética e moral em mecânicas de jogo adequadas a crianças e adolescentes." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:causes pmgbr:Failure_JogoValoresEticos ;
+    pmgbr:reportedIn pmgbr:PM_JogoValoresEticos .
+
+pmgbr:Vuln_ToteMonstros a pmgbr:OrganizationalVulnerability ;
+    pmgbr:description "Desalinhamento entre a visão autoral e as demandas mercadológicas na transição para produção em larga escala." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:causes pmgbr:Failure_ToteMonstros ;
+    pmgbr:reportedIn pmgbr:PM_ToteMonstros .

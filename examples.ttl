@@ -1,0 +1,103 @@
+# OntoPostMortemBR - illustrative individuals (NOT part of the corpus)
+# Moved out of ontopostmortembr.owl so that the knowledge base contains only the
+# 37 post-mortems of the corpus. These individuals (Hungrymons example chain,
+# Toren, Chroma Squad, and the legal-dimension example) document how the schema
+# is meant to be instantiated. The example post-mortem node was renamed
+# PM_Hungrymons -> PM_Hungrymons_Example so that it does not merge with the
+# corpus individual PM_Hungrymons when both files are loaded.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pmgbr: <https://w3id.org/ontopostmortembr#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pmgbr:Action_ScopeChangeWithoutGDD a owl:NamedIndividual,
+        pmgbr:ErroneousManagerialDecision ;
+    pmgbr:activates pmgbr:Vuln_AbsenceOfGDD_Hungrymons ;
+    pmgbr:description "Mudanças de escopo iterativas sem GDD de controle" ;
+    pmgbr:reportedIn pmgbr:PM_Hungrymons_Example .
+
+pmgbr:GP_ExplicitlyLicensedSources a owl:NamedIndividual,
+        pmgbr:LegalGoodPractice ;
+    pmgbr:description "Política conservadora de fontes: usar apenas ativos com condições de reuso explícitas (domínio público, Creative Commons ou autorização direta) e documentar proveniência e créditos" ;
+    pmgbr:dimension "Juridica" ;
+    pmgbr:mitigates pmgbr:Vuln_UnlicensedAsset_Example .
+
+pmgbr:GP_KickstarterCommunity_ChromaSquad a owl:NamedIndividual,
+        pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Engajamento ativo da comunidade via Kickstarter para validar mecânicas antes da produção completa" ;
+    pmgbr:reportedIn pmgbr:PM_ChromaSquad .
+
+pmgbr:GP_StageGate a owl:NamedIndividual,
+        pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Portões de controle (stage-gates) para validar escopo antes de cada fase de desenvolvimento" ;
+    pmgbr:mitigates pmgbr:Vuln_AbsenceOfGDD_Hungrymons .
+
+pmgbr:GP_VersionControl a owl:NamedIndividual,
+        pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Uso sistemático de controle de versão (Git) para rastrear mudanças de assets e código" .
+
+pmgbr:Studio_BeholdStudios a owl:NamedIndividual,
+        pmgbr:IndependentStudio ;
+    pmgbr:developedGame pmgbr:PM_ChromaSquad ;
+    pmgbr:studioName "Behold Studios" .
+
+pmgbr:Studio_Swordtales a owl:NamedIndividual,
+        pmgbr:IndependentStudio ;
+    pmgbr:developedGame pmgbr:PM_Toren ;
+    pmgbr:studioName "Swordtales" .
+
+pmgbr:Vuln_TeamTurnover_Toren a owl:NamedIndividual,
+        pmgbr:TeamVulnerability ;
+    pmgbr:causes pmgbr:Failure_ScheduleDelay_Toren ;
+    pmgbr:description "Alta rotatividade da equipe durante o desenvolvimento prolongado de Toren" ;
+    pmgbr:dimension "Equipe" ;
+    pmgbr:reportedIn pmgbr:PM_Toren .
+
+pmgbr:Failure_ContentRemoval_Example a owl:NamedIndividual,
+        pmgbr:ContentRemovalByLitigation ;
+    pmgbr:description "Exemplo ilustrativo: necessidade de remover ou substituir conteúdo após contestação de direitos" ;
+    pmgbr:dimension "Juridica" .
+
+pmgbr:Failure_MechanicDilution_Hungrymons a owl:NamedIndividual,
+        pmgbr:ScopeFailure ;
+    pmgbr:description "Diluição da mecânica central por ausência de documento de design" ;
+    pmgbr:dimension "Produto" ;
+    pmgbr:reportedIn pmgbr:PM_Hungrymons_Example .
+
+pmgbr:Failure_ScheduleDelay_Toren a owl:NamedIndividual,
+        pmgbr:ProjectFailure ;
+    pmgbr:description "Atraso no lançamento de Toren decorrente de rotatividade e retrabalho extenso" ;
+    pmgbr:dimension "Recursos" ;
+    pmgbr:reportedIn pmgbr:PM_Toren .
+
+pmgbr:Vuln_UnlicensedAsset_Example a owl:NamedIndividual,
+        pmgbr:UnlicensedAssetUse ;
+    pmgbr:causes pmgbr:Failure_ContentRemoval_Example ;
+    pmgbr:description "Exemplo ilustrativo: uso de asset (imagem ou trilha) sem licença adequada de reuso" ;
+    pmgbr:dimension "Juridica" .
+
+pmgbr:PM_ChromaSquad a owl:NamedIndividual,
+        pmgbr:PostMortem ;
+    rdfs:comment "Post-mortem of Chroma Squad (Behold Studios). Successful Kickstarter; documented lessons on community management and scope control." ;
+    pmgbr:gameName "Chroma Squad" ;
+    pmgbr:publicationYear 2015 .
+
+pmgbr:Vuln_AbsenceOfGDD_Hungrymons a owl:NamedIndividual,
+        pmgbr:OrganizationalVulnerability ;
+    pmgbr:causes pmgbr:Failure_MechanicDilution_Hungrymons ;
+    pmgbr:description "Ausência de um Game Design Document formal no projeto Hungrymons" ;
+    pmgbr:dimension "Organizacao" ;
+    pmgbr:reportedIn pmgbr:PM_Hungrymons_Example .
+
+pmgbr:PM_Hungrymons_Example a owl:NamedIndividual,
+        pmgbr:PostMortem ;
+    rdfs:comment "Post-mortem reported at SBGames 2019. Canonical case of scope dilution from absent GDD." ;
+    pmgbr:gameName "Hungrymons" ;
+    pmgbr:publicationYear 2019 .
+
+pmgbr:PM_Toren a owl:NamedIndividual,
+        pmgbr:PostMortem ;
+    rdfs:comment "Post-mortem of Toren (Swordtales), first Brazilian PS4 game. Reported at SBGames 2016." ;
+    pmgbr:gameName "Toren" ;
+    pmgbr:publicationYear 2016 .
+

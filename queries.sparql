@@ -1,0 +1,69 @@
+# =============================================================
+# OntoPostMortemBR - SPARQL queries for the six Competency Questions
+# Run against ontopostmortembr.owl + ontopostmortembr-instances.ttl
+#           + vulnerabilities.ttl   (do NOT load examples.ttl)
+# =============================================================
+PREFIX pmgbr: <https://w3id.org/ontopostmortembr#>
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+# NOTE: 'a/rdfs:subClassOf*' traverses the class hierarchy explicitly,
+# so the queries also work on engines without an OWL reasoner.
+
+# --- CQ1: organizational vulnerabilities that cause product failures
+SELECT DISTINCT ?vuln ?failure ?game WHERE {
+  ?vuln a/rdfs:subClassOf* pmgbr:OrganizationalVulnerability .
+  ?vuln pmgbr:causes ?failure .
+  ?failure a/rdfs:subClassOf* pmgbr:ProductFailure .
+  ?vuln pmgbr:reportedIn ?pm .
+  ?pm pmgbr:gameName ?game .
+}
+
+# --- CQ2: team vulnerabilities as triggers of erroneous actions
+# NOTE: ErroneousAction and 'activates' are declared in the schema but not yet
+# instantiated from the corpus, so this query currently returns no rows.
+SELECT ?vuln ?action ?game WHERE {
+  ?vuln a/rdfs:subClassOf* pmgbr:TeamVulnerability .
+  ?action pmgbr:activates ?vuln .
+  ?action pmgbr:reportedIn ?pm .
+  ?pm pmgbr:gameName ?game .
+}
+
+# --- CQ3: resource limitations and feature cuts
+# (ScopeFailure is a subclass of ProductFailure, so a single pattern suffices;
+#  DISTINCT avoids counting a scope failure twice.)
+SELECT DISTINCT ?vuln ?failure WHERE {
+  ?vuln a/rdfs:subClassOf* pmgbr:ResourceVulnerability .
+  ?vuln pmgbr:causes ?failure .
+  ?failure a/rdfs:subClassOf* pmgbr:ProductFailure .
+}
+
+# --- CQ4: absence of control points and defect propagation
+# NOTE: ControlPoint is declared in the schema but not yet instantiated from the
+# corpus. The filter is therefore true for every post-mortem and the query
+# returns all product failures; it cannot yet contrast projects with and
+# without control points.
+SELECT ?pm ?failure WHERE {
+  ?pm a/rdfs:subClassOf* pmgbr:PostMortem .
+  FILTER NOT EXISTS { ?cp a/rdfs:subClassOf* pmgbr:ControlPoint . ?cp pmgbr:reportedIn ?pm . }
+  ?failure pmgbr:reportedIn ?pm .
+  ?failure a/rdfs:subClassOf* pmgbr:ProductFailure .
+}
+
+# --- CQ5: good practices and mitigation of vulnerabilities
+SELECT ?gp ?vuln WHERE {
+  ?gp a/rdfs:subClassOf* pmgbr:GoodPractice .
+  ?gp pmgbr:mitigates ?vuln .
+}
+
+# --- CQ6: failures of game-jam projects by dimension
+SELECT ?game ?dim (COUNT(?failure) AS ?n) WHERE {
+  ?pm a/rdfs:subClassOf* pmgbr:PostMortem ; pmgbr:isGameJam true ;
+      pmgbr:gameName ?game ; pmgbr:hasFailure ?failure .
+  ?failure pmgbr:belongsToDimension ?dim .
+} GROUP BY ?game ?dim
+
+# --- CQ6 (comparison): failures by dimension, game-jam vs. other projects
+SELECT ?gameJam ?dim (COUNT(?failure) AS ?n) WHERE {
+  ?pm a/rdfs:subClassOf* pmgbr:PostMortem ; pmgbr:isGameJam ?gameJam ;
+      pmgbr:hasFailure ?failure .
+  ?failure pmgbr:belongsToDimension ?dim .
+} GROUP BY ?gameJam ?dim ORDER BY DESC(?gameJam) DESC(?n)

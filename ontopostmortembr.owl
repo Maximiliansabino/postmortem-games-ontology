@@ -1,0 +1,705 @@
+<?xml version="1.0"?>
+<!DOCTYPE rdf:RDF [
+    <!ENTITY owl "http://www.w3.org/2002/07/owl#" >
+    <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
+    <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#" >
+    <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+    <!ENTITY gufo "http://purl.org/nemo/gufo#" >
+    <!ENTITY pmgbr "https://w3id.org/ontopostmortembr#" >
+]>
+
+<rdf:RDF xmlns="https://w3id.org/ontopostmortembr#"
+     xml:base="https://w3id.org/ontopostmortembr"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:gufo="http://purl.org/nemo/gufo#"
+     xmlns:pmgbr="https://w3id.org/ontopostmortembr#">
+
+    <owl:Ontology rdf:about="https://w3id.org/ontopostmortembr">
+        <rdfs:label>Ontologia de Post-Mortem de Jogos Brasileiros</rdfs:label>
+        <rdfs:comment>Formal ontology for representing knowledge from post-mortems of Brazilian independent game studios, grounded in UFO and built following the SABiO methodology.</rdfs:comment>
+        <owl:versionInfo>1.3</owl:versionInfo>
+        <owl:priorVersion>1.2</owl:priorVersion>
+        <rdfs:comment>CHANGELOG v1.3: (1) classes anotadas explicitamente com estereotipos gUFO (gufo:Kind, gufo:Role, gufo:Disposition, gufo:Event, gufo:Situation, gufo:IntrinsicMode, gufo:Relator) para interoperabilidade fundacional; (2) nova dimensao de extensao JURIDICA (VulnerabilidadeJuridica, FalhaJuridica, AtivoLicenciavel, Licenca, BoaPraticaJuridica); (3) papel MembroDeEquipe (gufo:Role) com Desenvolvedor e GerenteDeProjeto como subpapeis; (4) anotacao modoSECI mapeando entidades aos modos do modelo SECI de gestao do conhecimento.</rdfs:comment>
+        <owl:imports rdf:resource="http://purl.org/nemo/gufo"/>
+    </owl:Ontology>
+
+    <!-- ============================================================
+         SECI ANNOTATION PROPERTY (Knowledge Management lens)
+         ============================================================ -->
+    <owl:AnnotationProperty rdf:about="&pmgbr;seciMode">
+        <rdfs:label>modoSECI</rdfs:label>
+        <rdfs:comment>Maps an entity to a mode of the SECI knowledge-conversion model (Nonaka and Takeuchi, 1995): Socializacao | Externalizacao | Combinacao | Internalizacao.</rdfs:comment>
+    </owl:AnnotationProperty>
+
+    <!-- ============================================================
+         UFO TOP-LEVEL HIERARCHY
+         ============================================================ -->
+    <owl:Class rdf:about="&pmgbr;Individual">
+        <rdfs:label>Individual</rdfs:label>
+        <rdfs:comment>Root class for all particulars (UFO:Individual)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;Endurant">
+        <rdfs:subClassOf rdf:resource="&pmgbr;Individual"/>
+        <rdfs:label>Endurant</rdfs:label>
+        <rdfs:comment>Entity that persists through time while maintaining identity (UFO:Endurant)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;Perdurant">
+        <rdfs:subClassOf rdf:resource="&pmgbr;Individual"/>
+        <rdfs:label>Perdurant</rdfs:label>
+        <rdfs:comment>Entity that unfolds in time — events, processes, actions (UFO:Perdurant)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;Moment">
+        <rdfs:subClassOf rdf:resource="&pmgbr;Endurant"/>
+        <rdfs:label>Momento</rdfs:label>
+        <rdfs:comment>Dependent entity that inheres in a bearer endurant (UFO:Moment)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;Disposition">
+        <rdfs:subClassOf rdf:resource="&pmgbr;Moment"/>
+        <rdfs:label>Disposicao</rdfs:label>
+        <rdfs:comment>Latent capacity of an endurant that may manifest under certain conditions (UFO:Disposition)</rdfs:comment>
+    </owl:Class>
+
+    <!-- ============================================================
+         EIGHT ANALYSIS DIMENSIONS
+         ============================================================ -->
+
+    <!-- PRODUTO -->
+    <owl:Class rdf:about="&pmgbr;Product">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Endurant"/>
+        <rdfs:label>Produto</rdfs:label>
+        <rdfs:comment>The game artifact under development</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;GameDesignDocument">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Product"/>
+        <rdfs:label>GameDesignDocument</rdfs:label>
+        <rdfs:comment>Formal specification of mechanics, narrative and scope</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;PlayablePrototype">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Product"/>
+        <rdfs:label>PrototipoJogavel</rdfs:label>
+        <rdfs:comment>Playable prototype used for early validation</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;DigitalVersionable">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Product"/>
+        <rdfs:label>VersionavelDigital</rdfs:label>
+        <rdfs:comment>Versioned digital artifact (build, binary, asset bundle)</rdfs:comment>
+    </owl:Class>
+
+    <!-- ORGANIZACAO -->
+    <owl:Class rdf:about="&pmgbr;Organization">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Endurant"/>
+        <rdfs:label>Organizacao</rdfs:label>
+        <rdfs:comment>Studio or team as a social entity</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;IndependentStudio">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Organization"/>
+        <rdfs:label>EstudioIndependente</rdfs:label>
+        <rdfs:comment>Self-funded independent game studio</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ManagementProcess">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Perdurant"/>
+        <rdfs:label>ProcessoDeGestao</rdfs:label>
+        <rdfs:comment>Organisational management process (sprint, milestone, stage-gate)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ProjectDocumentation">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Organization"/>
+        <rdfs:label>DocumentacaoDeProjeto</rdfs:label>
+        <rdfs:comment>Project documentation corpus (GDD, production bible, risk matrix)</rdfs:comment>
+        <pmgbr:seciMode>Externalizacao</pmgbr:seciMode>
+    </owl:Class>
+
+    <!-- DESENVOLVIMENTO -->
+    <owl:Class rdf:about="&pmgbr;Development">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Perdurant"/>
+        <rdfs:label>Desenvolvimento</rdfs:label>
+        <rdfs:comment>The game development process</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ProjectPhase">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Development"/>
+        <rdfs:label>FaseDeProjeto</rdfs:label>
+        <rdfs:comment>Distinct lifecycle phase (pre-production, production, post-production)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ControlPoint">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Development"/>
+        <rdfs:label>PontoDeControle</rdfs:label>
+        <rdfs:comment>Milestone or stage-gate review event</rdfs:comment>
+    </owl:Class>
+
+    <!-- EQUIPE -->
+    <owl:Class rdf:about="&pmgbr;Agent">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Endurant"/>
+        <rdfs:label>Agente</rdfs:label>
+        <rdfs:comment>Human agent participating in development</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;TeamMember">
+        <rdf:type rdf:resource="&gufo;Role"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Agent"/>
+        <rdfs:label>MembroDeEquipe</rdfs:label>
+        <rdfs:comment>Role played by a Person (Agente) within a studio or project (UFO:Role). Anti-rigid: an agent plays this role only in a given organisational context.</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;Developer">
+        <rdf:type rdf:resource="&gufo;Role"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;TeamMember"/>
+        <rdfs:label>Desenvolvedor</rdfs:label>
+        <rdfs:comment>Technical developer role (programmer, artist, sound designer)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ProjectManager">
+        <rdf:type rdf:resource="&gufo;Role"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;TeamMember"/>
+        <rdfs:label>GerenteDeProjeto</rdfs:label>
+        <rdfs:comment>Project lead role responsible for planning and coordination</rdfs:comment>
+    </owl:Class>
+
+    <!-- RECURSOS -->
+    <owl:Class rdf:about="&pmgbr;Resource">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Endurant"/>
+        <rdfs:label>Recurso</rdfs:label>
+        <rdfs:comment>Tangible or intangible resource available to the project</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;AvailableBudget">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Resource"/>
+        <rdfs:label>OrcamentoDisponivel</rdfs:label>
+        <rdfs:comment>Financial budget allocated to the project</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ProjectSchedule">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Resource"/>
+        <rdfs:label>CronogramaDeProjeto</rdfs:label>
+        <rdfs:comment>Time schedule and milestone structure</rdfs:comment>
+    </owl:Class>
+
+    <!-- MARKETING -->
+    <owl:Class rdf:about="&pmgbr;Marketing">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Perdurant"/>
+        <rdfs:label>Marketing</rdfs:label>
+        <rdfs:comment>Commercial promotion and communication activities</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;MarketingStrategy">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Marketing"/>
+        <rdfs:label>EstrategiaMarketing</rdfs:label>
+        <rdfs:comment>Planned marketing strategy (trailer, press kit, social media)</rdfs:comment>
+    </owl:Class>
+
+
+    <!-- ============================================================
+         DIMENSAO 1 - METADADOS DO PROJETO
+         ============================================================ -->
+
+    <owl:Class rdf:about="&pmgbr;ProjectMetadata">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Endurant"/>
+        <rdfs:label>MetadadosDoProjeto</rdfs:label>
+        <rdfs:comment>Contextual metadata of a game project as reported in its post-mortem (Dimension 1 - SABiO Scope)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;GameJamProject">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;ProjectMetadata"/>
+        <rdfs:label>ProjetoGameJam</rdfs:label>
+        <rdfs:comment>Project that originated from or was constrained by a game jam context - enables CQ6</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;FundingType">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;ProjectMetadata"/>
+        <rdfs:label>TipoFinanciamento</rdfs:label>
+        <rdfs:comment>Funding type: CapitalProprio | ApoioInstitucional | Crowdfunding | SemRemuneracao</rdfs:comment>
+    </owl:Class>
+
+    <!-- ============================================================
+         DIMENSAO 8 - CAUSALIDADE (UFO Situations + Perdurants)
+         ============================================================ -->
+
+    <owl:Class rdf:about="&pmgbr;CausalChain">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Perdurant"/>
+        <rdfs:label>CadeiaCalusal</rdfs:label>
+        <rdfs:comment>UFO Situation chain linking a vulnerability disposition through an erroneous action to an observable failure event</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;VulnerableSituation">
+        <rdf:type rdf:resource="&gufo;Situation"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Individual"/>
+        <rdfs:label>SituacaoVulneravel</rdfs:label>
+        <rdfs:comment>Situational context in which a vulnerability disposition is active (UFO:Situation)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;FailureEvent">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Failure"/>
+        <rdfs:label>EventoFalha</rdfs:label>
+        <rdfs:comment>Failure as an observable, time-bound event (UFO:Event), distinct from the resulting latent state</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;FailureState">
+        <rdf:type rdf:resource="&gufo;IntrinsicMode"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Moment"/>
+        <rdfs:label>EstadoFalha</rdfs:label>
+        <rdfs:comment>Persistent failure state that inheres in the affected entity after an EventoFalha (UFO:Moment)</rdfs:comment>
+    </owl:Class>
+
+    <!-- ============================================================
+         FAILURE KNOWLEDGE MODEL
+         ============================================================ -->
+
+    <owl:Class rdf:about="&pmgbr;Vulnerability">
+        <rdf:type rdf:resource="&gufo;Disposition"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Disposition"/>
+        <rdfs:label>Vulnerabilidade</rdfs:label>
+        <rdfs:comment>Latent disposition that may be triggered by situational events, leading to failures</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;OrganizationalVulnerability">
+        <rdf:type rdf:resource="&gufo;Disposition"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Vulnerability"/>
+        <rdfs:label>VulnerabilidadeOrganizacional</rdfs:label>
+        <rdfs:comment>Vulnerability rooted in organisational/managerial weaknesses</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;TechnicalVulnerability">
+        <rdf:type rdf:resource="&gufo;Disposition"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Vulnerability"/>
+        <rdfs:label>VulnerabilidadeTecnica</rdfs:label>
+        <rdfs:comment>Vulnerability arising from lack of technical expertise or tooling</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ResourceVulnerability">
+        <rdf:type rdf:resource="&gufo;Disposition"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Vulnerability"/>
+        <rdfs:label>VulnerabilidadeDeRecursos</rdfs:label>
+        <rdfs:comment>Vulnerability from insufficient budget, time, or personnel</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;TeamVulnerability">
+        <rdf:type rdf:resource="&gufo;Disposition"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Vulnerability"/>
+        <rdfs:label>VulnerabilidadeDeEquipe</rdfs:label>
+        <rdfs:comment>Vulnerability from team inexperience, overload or turnover</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;MarketingVulnerability">
+        <rdf:type rdf:resource="&gufo;Disposition"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Vulnerability"/>
+        <rdfs:label>VulnerabilidadeDeMarketing</rdfs:label>
+        <rdfs:comment>Vulnerability from absent or insufficient marketing strategy</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ErroneousAction">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Perdurant"/>
+        <rdfs:label>AcaoErronea</rdfs:label>
+        <rdfs:comment>Action that triggers or amplifies a vulnerability (UFO:Action)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ErroneousManagerialDecision">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;ErroneousAction"/>
+        <rdfs:label>DecisaoGerencialErronea</rdfs:label>
+        <rdfs:comment>Managerial decision that exacerbates a vulnerability</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ErroneousTechnicalChoice">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;ErroneousAction"/>
+        <rdfs:label>EscolhaTecnicaErronea</rdfs:label>
+        <rdfs:comment>Technical choice that introduces or amplifies a defect</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;Failure">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Perdurant"/>
+        <rdfs:label>Falha</rdfs:label>
+        <rdfs:comment>Observable failure event resulting from triggered vulnerabilities</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ProductFailure">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Failure"/>
+        <rdfs:label>FalhaDeProduto</rdfs:label>
+        <rdfs:comment>Failure manifesting in the product (bugs, missing features, poor polish)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ScopeFailure">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;ProductFailure"/>
+        <rdfs:label>FalhaDeEscopo</rdfs:label>
+        <rdfs:comment>Failure where scope is diluted or uncontrollably expanded (scope creep)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;PerformanceFailure">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;ProductFailure"/>
+        <rdfs:label>FalhaDeDesempenho</rdfs:label>
+        <rdfs:comment>Performance failure (frame rate drops, load times, crashes)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ProjectFailure">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Failure"/>
+        <rdfs:label>FalhaDeProjeto</rdfs:label>
+        <rdfs:comment>Failure at project level (deadline breach, budget overrun, cancellation)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;MarketingFailure">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Failure"/>
+        <rdfs:label>FalhaDeMarketing</rdfs:label>
+        <rdfs:comment>Failure in commercial reach (low wishlists, poor launch sales)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;GoodPractice">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Perdurant"/>
+        <rdfs:label>BoaPratica</rdfs:label>
+        <rdfs:comment>Documented practice that demonstrably mitigates vulnerabilities. Modelled as a perdurant (practice-as-process); the published account of the practice realises the Combinacao/Internalizacao modes of SECI.</rdfs:comment>
+        <pmgbr:seciMode>Combinacao</pmgbr:seciMode>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;OrganizationalGoodPractice">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;GoodPractice"/>
+        <rdfs:label>BoaPraticaOrganizacional</rdfs:label>
+        <rdfs:comment>Good organisational practice (weekly stand-ups, living GDD, stage-gates)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;TechnicalGoodPractice">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;GoodPractice"/>
+        <rdfs:label>BoaPraticaTecnica</rdfs:label>
+        <rdfs:comment>Good technical practice (version control, CI, automated testing)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;PostMortem">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Individual"/>
+        <rdfs:label>PostMortem</rdfs:label>
+        <rdfs:comment>Published post-mortem document describing a completed game development project. As an information object, it materialises the Externalizacao of tacit knowledge about failures (SECI).</rdfs:comment>
+        <pmgbr:seciMode>Externalizacao</pmgbr:seciMode>
+    </owl:Class>
+
+    <!-- ============================================================
+         DIMENSAO 9 (EXTENSAO) - JURIDICA
+         Motivada por Xexeo et al. (2026): a propriedade intelectual e
+         parte do problema de design, nao uma questao periferica.
+         ============================================================ -->
+
+    <owl:Class rdf:about="&pmgbr;LegalVulnerability">
+        <rdf:type rdf:resource="&gufo;Disposition"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Vulnerability"/>
+        <rdfs:label>VulnerabilidadeJuridica</rdfs:label>
+        <rdfs:comment>Vulnerability related to intellectual property, asset licensing and legal compliance</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;UnlicensedAssetUse">
+        <rdf:type rdf:resource="&gufo;Disposition"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;LegalVulnerability"/>
+        <rdfs:label>UsoDeAssetSemLicenca</rdfs:label>
+        <rdfs:comment>Use of a digital asset without adequate reuse licence or authorization</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;AbsenceOfProvenance">
+        <rdf:type rdf:resource="&gufo;Disposition"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;LegalVulnerability"/>
+        <rdfs:label>AusenciaDeProveniencia</rdfs:label>
+        <rdfs:comment>Lack of provenance/credit tracking for assets, hindering rights verification</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;LegalFailure">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Failure"/>
+        <rdfs:label>FalhaJuridica</rdfs:label>
+        <rdfs:comment>Legal failure: content takedown, licensing dispute, or compliance breach affecting the product or its release</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;ContentRemovalByLitigation">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;LegalFailure"/>
+        <rdfs:label>RemocaoDeConteudoPorLitigio</rdfs:label>
+        <rdfs:comment>Removal or replacement of content due to a rights dispute or absent licence</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;LicensableAsset">
+        <rdf:type rdf:resource="&gufo;Kind"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Resource"/>
+        <rdfs:label>AtivoLicenciavel</rdfs:label>
+        <rdfs:comment>Asset subject to intellectual-property rights (artwork, music, font, code library) used in the product</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;License">
+        <rdf:type rdf:resource="&gufo;Relator"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;Individual"/>
+        <rdfs:label>Licenca</rdfs:label>
+        <rdfs:comment>Licence relator binding an asset to its rights holder and reuse conditions (UFO:Relator)</rdfs:comment>
+    </owl:Class>
+
+    <owl:Class rdf:about="&pmgbr;LegalGoodPractice">
+        <rdf:type rdf:resource="&gufo;Event"/>
+        <rdfs:subClassOf rdf:resource="&pmgbr;GoodPractice"/>
+        <rdfs:label>BoaPraticaJuridica</rdfs:label>
+        <rdfs:comment>Good legal practice (conservative sourcing of assets with explicit reuse terms, provenance documentation, credit lines)</rdfs:comment>
+    </owl:Class>
+
+    <!-- ============================================================
+         OBJECT PROPERTIES (20 total)
+         ============================================================ -->
+
+    <owl:ObjectProperty rdf:about="&pmgbr;causes">
+        <rdfs:label>causa</rdfs:label>
+        <rdfs:comment>Vulnerability or erroneous action causes a failure</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;Vulnerability"/>
+        <rdfs:range rdf:resource="&pmgbr;Failure"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;activates">
+        <rdfs:label>ativa</rdfs:label>
+        <rdfs:comment>Erroneous action activates a latent vulnerability</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;ErroneousAction"/>
+        <rdfs:range rdf:resource="&pmgbr;Vulnerability"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;affects">
+        <rdfs:label>afeta</rdfs:label>
+        <rdfs:comment>Failure affects an artefact, agent, or organisational entity</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;Failure"/>
+        <rdfs:range rdf:resource="&pmgbr;Individual"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;mitigates">
+        <rdfs:label>mitiga</rdfs:label>
+        <rdfs:comment>Good practice mitigates a vulnerability</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;GoodPractice"/>
+        <rdfs:range rdf:resource="&pmgbr;Vulnerability"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;inheresIn">
+        <rdfs:label>inhereIn</rdfs:label>
+        <rdfs:comment>Moment inheres in its bearer endurant (UFO:inhereIn)</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;Moment"/>
+        <rdfs:range rdf:resource="&pmgbr;Endurant"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;reportedIn">
+        <rdfs:label>reportadaEm</rdfs:label>
+        <rdfs:comment>Failure or good practice is reported in a post-mortem document</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;Individual"/>
+        <rdfs:range rdf:resource="&pmgbr;PostMortem"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;belongsToDimension">
+        <rdfs:label>pertenceADimensao</rdfs:label>
+        <rdfs:comment>Links any individual to one of the analysis dimensions: MetadadosDoProjeto, Organizacao, Desenvolvimento, Produto, Equipe, Recursos, Marketing, Causalidade, Juridica</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;performedBy">
+        <rdfs:label>executadaPor</rdfs:label>
+        <rdfs:comment>Erroneous action is executed by a specific agent</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;ErroneousAction"/>
+        <rdfs:range rdf:resource="&pmgbr;Agent"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;developedGame">
+        <rdfs:label>desenvolveuJogo</rdfs:label>
+        <rdfs:comment>Studio developed the game described in the post-mortem</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;IndependentStudio"/>
+        <rdfs:range rdf:resource="&pmgbr;PostMortem"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;precedesIn">
+        <rdfs:label>precedeEm</rdfs:label>
+        <rdfs:comment>One project phase precedes another in the development timeline</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;ProjectPhase"/>
+        <rdfs:range rdf:resource="&pmgbr;ProjectPhase"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;detectedIn">
+        <rdfs:label>detectadaEm</rdfs:label>
+        <rdfs:comment>Failure detected during a specific development phase</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;Failure"/>
+        <rdfs:range rdf:resource="&pmgbr;ProjectPhase"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;preventsRecurrence">
+        <rdfs:label>previneRecorrencia</rdfs:label>
+        <rdfs:comment>Good practice prevents recurrence of a failure pattern</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;GoodPractice"/>
+        <rdfs:range rdf:resource="&pmgbr;Failure"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;generatesVulnerability">
+        <rdfs:label>geraVulnerabilidade</rdfs:label>
+        <rdfs:comment>Absence or inadequacy of a resource generates a vulnerability</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;Resource"/>
+        <rdfs:range rdf:resource="&pmgbr;Vulnerability"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;participatesIn">
+        <rdfs:label>participaDe</rdfs:label>
+        <rdfs:comment>Agent participates in a development phase or process</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;Agent"/>
+        <rdfs:range rdf:resource="&pmgbr;Development"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;classifiedIn">
+        <rdfs:label>classificadoEm</rdfs:label>
+        <rdfs:comment>Post-mortem classified in corpus as strong or weak example (GOP-inspired)</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;PostMortem"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;hasComorbidity">
+        <rdfs:label>temComorbidade</rdfs:label>
+        <rdfs:comment>A failure has comorbidity with another failure type (introduced by weak-example classification)</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;Failure"/>
+        <rdfs:range rdf:resource="&pmgbr;Failure"/>
+    </owl:ObjectProperty>
+
+    <!-- NEW IN v1.3: role and legal/IP properties -->
+
+    <owl:ObjectProperty rdf:about="&pmgbr;playsRoleIn">
+        <rdfs:label>desempenhaPapelEm</rdfs:label>
+        <rdfs:comment>A team member plays its role within a given organisation/studio</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;TeamMember"/>
+        <rdfs:range rdf:resource="&pmgbr;Organization"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;dependsOnLicense">
+        <rdfs:label>dependeDeLicenca</rdfs:label>
+        <rdfs:comment>A licensable asset depends on a licence that defines its reuse conditions</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;LicensableAsset"/>
+        <rdfs:range rdf:resource="&pmgbr;License"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;violatesRightOf">
+        <rdfs:label>violaDireitoDe</rdfs:label>
+        <rdfs:comment>A legal vulnerability violates (or risks violating) the rights attached to a licensable asset</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;LegalVulnerability"/>
+        <rdfs:range rdf:resource="&pmgbr;LicensableAsset"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="&pmgbr;usesAsset">
+        <rdfs:label>utilizaAtivo</rdfs:label>
+        <rdfs:comment>The product uses a licensable asset</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;Product"/>
+        <rdfs:range rdf:resource="&pmgbr;LicensableAsset"/>
+    </owl:ObjectProperty>
+
+    <!-- ============================================================
+         DATA PROPERTIES
+         ============================================================ -->
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;publicationYear">
+        <rdfs:label>anoPublicacao</rdfs:label>
+        <rdfs:domain rdf:resource="&pmgbr;PostMortem"/>
+        <rdfs:range rdf:resource="&xsd;integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;gameName">
+        <rdfs:label>nomeJogo</rdfs:label>
+        <rdfs:domain rdf:resource="&pmgbr;PostMortem"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;studioName">
+        <rdfs:label>nomeEstudio</rdfs:label>
+        <rdfs:domain rdf:resource="&pmgbr;IndependentStudio"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;description">
+        <rdfs:label>descricao</rdfs:label>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;dimension">
+        <rdfs:label>dimensao</rdfs:label>
+        <rdfs:comment>One of: MetadadosDoProjeto|Organizacao|Desenvolvimento|Produto|Equipe|Recursos|Marketing|Causalidade|Juridica</rdfs:comment>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;fundingType">
+        <rdfs:label>tipoFinanciamento</rdfs:label>
+        <rdfs:comment>Funding type: CapitalProprio | ApoioInstitucional | Crowdfunding | SemRemuneracao</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;PostMortem"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;gameGenre">
+        <rdfs:label>generoJogo</rdfs:label>
+        <rdfs:comment>Game genre as reported in the post-mortem</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;PostMortem"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;targetPlatform">
+        <rdfs:label>plataformaAlvo</rdfs:label>
+        <rdfs:comment>Target platform (PC, console, mobile, web)</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;PostMortem"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;teamSize">
+        <rdfs:label>tamanhoEquipe</rdfs:label>
+        <rdfs:comment>Number of team members as reported in the post-mortem</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;PostMortem"/>
+        <rdfs:range rdf:resource="&xsd;integer"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;isGameJam">
+        <rdfs:label>isGameJam</rdfs:label>
+        <rdfs:comment>True if project originated in a game jam context - key field for CQ6</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;PostMortem"/>
+        <rdfs:range rdf:resource="&xsd;boolean"/>
+    </owl:DatatypeProperty>
+
+    <owl:DatatypeProperty rdf:about="&pmgbr;sourceLink">
+        <rdfs:label>linkFonte</rdfs:label>
+        <rdfs:comment>URL or DOI of the source post-mortem document</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;PostMortem"/>
+        <rdfs:range rdf:resource="&xsd;anyURI"/>
+    </owl:DatatypeProperty>
+
+    <!-- NEW IN v1.3 -->
+    <owl:DatatypeProperty rdf:about="&pmgbr;reuseCondition">
+        <rdfs:label>condicaoDeReuso</rdfs:label>
+        <rdfs:comment>Reuse condition of a licence: DominioPublico | CreativeCommons | AutorizacaoDireta | Proprietaria | Indefinida</rdfs:comment>
+        <rdfs:domain rdf:resource="&pmgbr;License"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+    </owl:DatatypeProperty>
+
+</rdf:RDF>

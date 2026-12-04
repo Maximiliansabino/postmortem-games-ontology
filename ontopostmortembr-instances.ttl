@@ -1,0 +1,862 @@
+@prefix pmgbr: <https://w3id.org/ontopostmortembr#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/ontopostmortembr/instancias-v2>
+    a owl:Ontology ;
+    owl:imports <https://w3id.org/ontopostmortembr> ;
+    rdfs:label "OntoPostMortemBR — Instâncias v2 (corpus regenerado)"@pt ;
+    rdfs:comment "Instâncias regeneradas a partir do corpus de post-mortems (pastas Post-Mortem/ e games/). Namespace canônico pmgbr; 8 dimensões como indivíduos ligados por pertenceADimensao."@pt ;
+    owl:versionInfo "2.0" .
+
+# ===== Classe e propriedade de Dimensão (canônicas) =====
+pmgbr:Dimension a owl:Class ; rdfs:label "Dimensão de Análise"@pt .
+pmgbr:belongsToDimension a owl:ObjectProperty ; rdfs:range pmgbr:Dimension ; rdfs:label "pertence à dimensão"@pt .
+pmgbr:hasFailure a owl:ObjectProperty ; rdfs:domain pmgbr:PostMortem ; rdfs:range pmgbr:Failure .
+pmgbr:hasGoodPractice a owl:ObjectProperty ; rdfs:domain pmgbr:PostMortem ; rdfs:range pmgbr:GoodPractice .
+
+# ===== 8 Dimensões canônicas (indivíduos) =====
+pmgbr:Dim_ProjectMetadata a pmgbr:Dimension ; rdfs:label "Metadados do Projeto"@pt .
+pmgbr:Dim_Organization a pmgbr:Dimension ; rdfs:label "Organização"@pt .
+pmgbr:Dim_Development a pmgbr:Dimension ; rdfs:label "Desenvolvimento"@pt .
+pmgbr:Dim_Product a pmgbr:Dimension ; rdfs:label "Produto"@pt .
+pmgbr:Dim_Team a pmgbr:Dimension ; rdfs:label "Equipe"@pt .
+pmgbr:Dim_Resources a pmgbr:Dimension ; rdfs:label "Recursos"@pt .
+pmgbr:Dim_Marketing a pmgbr:Dimension ; rdfs:label "Marketing"@pt .
+pmgbr:Dim_Causality a pmgbr:Dimension ; rdfs:label "Causalidade"@pt .
+
+# ===== Post-mortems do corpus =====
+### Family Dinner
+pmgbr:PM_FamilyDinner a pmgbr:PostMortem ;
+    pmgbr:gameName "Family Dinner" ;
+    pmgbr:publicationYear "2021"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_FamilyDinner ;
+    pmgbr:hasGoodPractice pmgbr:GP_FamilyDinner ;
+    rdfs:label "Post-mortem: Family Dinner"@pt .
+pmgbr:Studio_BotoAlien a pmgbr:IndependentStudio ; pmgbr:studioName "BotoAlien" .
+pmgbr:Studio_BotoAlien pmgbr:developedGame pmgbr:PM_FamilyDinner .
+pmgbr:Failure_FamilyDinner a pmgbr:ProjectFailure ;
+    pmgbr:description "Falta de recursos financeiros e sobrecarga da desenvolvedora solo e inexperiente, responsável por programação, texto, divulgação e lançamento." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:reportedIn pmgbr:PM_FamilyDinner .
+pmgbr:GP_FamilyDinner a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Parceria de divulgação com o canal BelJogos para dar visibilidade ao jogo." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Marketing ;
+    pmgbr:mitigates pmgbr:Vuln_FamilyDinner ;
+    pmgbr:preventsRecurrence pmgbr:Failure_FamilyDinner;
+    pmgbr:reportedIn pmgbr:PM_FamilyDinner .
+
+### Bald The Viking
+pmgbr:PM_BaldTheViking a pmgbr:PostMortem ;
+    pmgbr:gameName "Bald The Viking" ;
+    pmgbr:publicationYear "2019"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_BaldTheViking ;
+    pmgbr:hasGoodPractice pmgbr:GP_BaldTheViking ;
+    rdfs:label "Post-mortem: Bald The Viking"@pt .
+pmgbr:Studio_FATECAmericana a pmgbr:IndependentStudio ; pmgbr:studioName "FATEC Americana" .
+pmgbr:Studio_FATECAmericana pmgbr:developedGame pmgbr:PM_BaldTheViking .
+pmgbr:Failure_BaldTheViking a pmgbr:ScopeFailure ;
+    pmgbr:description "Nem todas as ideias planejadas funcionaram como esperado; parte do escopo precisou ser revista para versão futura." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:reportedIn pmgbr:PM_BaldTheViking .
+pmgbr:GP_BaldTheViking a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Forte curva de aprendizado da equipe: aprimoramento de animação e domínio da engine Unity ao longo do projeto." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:mitigates pmgbr:Vuln_BaldTheViking ;
+    pmgbr:preventsRecurrence pmgbr:Failure_BaldTheViking;
+    pmgbr:reportedIn pmgbr:PM_BaldTheViking .
+
+### Terremoto
+pmgbr:PM_Terremoto a pmgbr:PostMortem ;
+    pmgbr:gameName "Terremoto" ;
+    pmgbr:publicationYear "2012"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_Terremoto ;
+    pmgbr:hasGoodPractice pmgbr:GP_Terremoto ;
+    rdfs:label "Post-mortem: Terremoto"@pt .
+pmgbr:Studio_SertaoGames a pmgbr:IndependentStudio ; pmgbr:studioName "Sertao Games" .
+pmgbr:Studio_SertaoGames pmgbr:developedGame pmgbr:PM_Terremoto .
+pmgbr:Failure_Terremoto a pmgbr:ProductFailure ;
+    pmgbr:description "Dificuldades de entendimento da engine e bugs causaram perda de tempo de implementação." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:reportedIn pmgbr:PM_Terremoto .
+pmgbr:GP_Terremoto a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Parceria eficaz entre design e programação e boa organização do código (classes em seus devidos lugares)." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:mitigates pmgbr:Vuln_Terremoto ;
+    pmgbr:preventsRecurrence pmgbr:Failure_Terremoto;
+    pmgbr:reportedIn pmgbr:PM_Terremoto .
+
+### Magik Bottles
+pmgbr:PM_MagikBottles a pmgbr:PostMortem ;
+    pmgbr:gameName "Magik Bottles" ;
+    pmgbr:publicationYear "2020"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_MagikBottles ;
+    pmgbr:hasGoodPractice pmgbr:GP_MagikBottles ;
+    rdfs:label "Post-mortem: Magik Bottles"@pt .
+pmgbr:Studio_Minigum a pmgbr:IndependentStudio ; pmgbr:studioName "Minigum" .
+pmgbr:Studio_Minigum pmgbr:developedGame pmgbr:PM_MagikBottles .
+pmgbr:Failure_MagikBottles a pmgbr:ProjectFailure ;
+    pmgbr:description "Falta de tempo (empregos paralelos) e parceria com publisher internacional que não se concretizou." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:reportedIn pmgbr:PM_MagikBottles .
+pmgbr:GP_MagikBottles a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Escopo casual em fases curtas, adequado ao público e ao tempo disponível." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:mitigates pmgbr:Vuln_MagikBottles ;
+    pmgbr:preventsRecurrence pmgbr:Failure_MagikBottles;
+    pmgbr:reportedIn pmgbr:PM_MagikBottles .
+
+### Black Water
+pmgbr:PM_BlackWater a pmgbr:PostMortem ;
+    pmgbr:gameName "Black Water" ;
+    pmgbr:publicationYear "2016"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam true ;
+    pmgbr:belongsToDimension pmgbr:Dim_ProjectMetadata ;
+    pmgbr:hasFailure pmgbr:Failure_BlackWater ;
+    pmgbr:hasGoodPractice pmgbr:GP_BlackWater ;
+    rdfs:label "Post-mortem: Black Water"@pt .
+pmgbr:Studio_EquipeBlackWaterAcademiaPDJ a pmgbr:IndependentStudio ; pmgbr:studioName "Equipe Black Water (Academia PDJ)" .
+pmgbr:Studio_EquipeBlackWaterAcademiaPDJ pmgbr:developedGame pmgbr:PM_BlackWater .
+pmgbr:Failure_BlackWater a pmgbr:ScopeFailure ;
+    pmgbr:description "Ambição alta para 12 semanas: a versão divulgada saiu com bugs e funcionou como demo, não como o jogo pretendido." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:reportedIn pmgbr:PM_BlackWater .
+pmgbr:GP_BlackWater a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Entrega dentro do prazo de uma versão jogável (demo) servindo de base para o jogo completo." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_BlackWater ;
+    pmgbr:preventsRecurrence pmgbr:Failure_BlackWater;
+    pmgbr:reportedIn pmgbr:PM_BlackWater .
+
+### Fruits Inc
+pmgbr:PM_FruitsInc a pmgbr:PostMortem ;
+    pmgbr:gameName "Fruits Inc" ;
+    pmgbr:publicationYear "2013"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_FruitsInc ;
+    pmgbr:hasGoodPractice pmgbr:GP_FruitsInc ;
+    rdfs:label "Post-mortem: Fruits Inc"@pt .
+pmgbr:Studio_SemCassis a pmgbr:IndependentStudio ; pmgbr:studioName "Sem Cassis" .
+pmgbr:Studio_SemCassis pmgbr:developedGame pmgbr:PM_FruitsInc .
+pmgbr:Failure_FruitsInc a pmgbr:ProductFailure ;
+    pmgbr:description "Curva de aprendizado complexa com tutorial insuficiente e ausência de planejamento de localização (idiomas)." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:reportedIn pmgbr:PM_FruitsInc .
+pmgbr:GP_FruitsInc a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Documentação estruturada do post-mortem (cinco acertos e cinco erros) para aprendizado." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_FruitsInc ;
+    pmgbr:preventsRecurrence pmgbr:Failure_FruitsInc;
+    pmgbr:reportedIn pmgbr:PM_FruitsInc .
+
+### HueShark
+pmgbr:PM_HueShark a pmgbr:PostMortem ;
+    pmgbr:gameName "HueShark" ;
+    pmgbr:publicationYear "2016"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_HueShark ;
+    pmgbr:hasGoodPractice pmgbr:GP_HueShark ;
+    rdfs:label "Post-mortem: HueShark"@pt .
+pmgbr:Failure_HueShark a pmgbr:ProjectFailure ;
+    pmgbr:description "Tolerar membros sem capacidade ou motivação gerou problemas de cronograma e duas saídas (kicks) na equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:reportedIn pmgbr:PM_HueShark .
+pmgbr:GP_HueShark a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Definição de um GDD logo no início do projeto." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_HueShark ;
+    pmgbr:preventsRecurrence pmgbr:Failure_HueShark;
+    pmgbr:reportedIn pmgbr:PM_HueShark .
+pmgbr:Chain_HueShark a pmgbr:CausalChain ;
+    pmgbr:description "Composição inadequada da equipe (membros sem capacidade/motivação) levou a atrasos de cronograma e perda de integrantes." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Causality ;
+    pmgbr:reportedIn pmgbr:PM_HueShark .
+
+### Happy Star Adventures
+pmgbr:PM_HappyStar a pmgbr:PostMortem ;
+    pmgbr:gameName "Happy Star Adventures" ;
+    pmgbr:publicationYear "2013"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_HappyStar ;
+    pmgbr:hasGoodPractice pmgbr:GP_HappyStar ;
+    rdfs:label "Post-mortem: Happy Star Adventures"@pt .
+pmgbr:Studio_AndreDantas a pmgbr:IndependentStudio ; pmgbr:studioName "Andre Dantas" .
+pmgbr:Studio_AndreDantas pmgbr:developedGame pmgbr:PM_HappyStar .
+pmgbr:Failure_HappyStar a pmgbr:MarketingFailure ;
+    pmgbr:description "Ausência de estratégia de marketing e início sem GDD resultaram em fracasso de público." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Marketing ;
+    pmgbr:reportedIn pmgbr:PM_HappyStar .
+pmgbr:GP_HappyStar a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Lição incorporada: planejar a estratégia de marketing e a documentação (GDD) antes de desenvolver." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_HappyStar ;
+    pmgbr:preventsRecurrence pmgbr:Failure_HappyStar;
+    pmgbr:reportedIn pmgbr:PM_HappyStar .
+
+### Come On Rio
+pmgbr:PM_ComeOnRio a pmgbr:PostMortem ;
+    pmgbr:gameName "Come On Rio" ;
+    pmgbr:publicationYear "2013"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_ComeOnRio ;
+    pmgbr:hasGoodPractice pmgbr:GP_ComeOnRio ;
+    rdfs:label "Post-mortem: Come On Rio"@pt .
+pmgbr:Studio_BernardoDias a pmgbr:IndependentStudio ; pmgbr:studioName "Bernardo Dias" .
+pmgbr:Studio_BernardoDias pmgbr:developedGame pmgbr:PM_ComeOnRio .
+pmgbr:Failure_ComeOnRio a pmgbr:ProjectFailure ;
+    pmgbr:description "Dificuldades financeiras simultâneas a problemas técnicos no desenvolvimento solo." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:reportedIn pmgbr:PM_ComeOnRio .
+pmgbr:GP_ComeOnRio a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Escrever o post-mortem como documento de aprendizado compartilhável pela equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_ComeOnRio ;
+    pmgbr:preventsRecurrence pmgbr:Failure_ComeOnRio;
+    pmgbr:reportedIn pmgbr:PM_ComeOnRio .
+
+### Insect
+pmgbr:PM_Insect a pmgbr:PostMortem ;
+    pmgbr:gameName "Insect" ;
+    pmgbr:publicationYear "2015"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_Insect ;
+    pmgbr:hasGoodPractice pmgbr:GP_Insect ;
+    rdfs:label "Post-mortem: Insect"@pt .
+pmgbr:Studio_AleksiamFerreiraJunior a pmgbr:IndependentStudio ; pmgbr:studioName "Aleksiam Ferreira Junior" .
+pmgbr:Studio_AleksiamFerreiraJunior pmgbr:developedGame pmgbr:PM_Insect .
+pmgbr:Failure_Insect a pmgbr:ProductFailure ;
+    pmgbr:description "Inexperiência com a Unity e tempo curto dificultaram o desenvolvimento." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:reportedIn pmgbr:PM_Insect .
+pmgbr:GP_Insect a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Criação de algoritmo para adaptar sprites a diferentes telas de celular, resolvendo problema de compatibilidade." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:mitigates pmgbr:Vuln_Insect ;
+    pmgbr:preventsRecurrence pmgbr:Failure_Insect;
+    pmgbr:reportedIn pmgbr:PM_Insect .
+
+### Super Fluffy Force
+pmgbr:PM_SuperFluffyForce a pmgbr:PostMortem ;
+    pmgbr:gameName "Super Fluffy Force" ;
+    pmgbr:publicationYear "2016"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam true ;
+    pmgbr:belongsToDimension pmgbr:Dim_ProjectMetadata ;
+    pmgbr:hasFailure pmgbr:Failure_SuperFluffyForce ;
+    pmgbr:hasGoodPractice pmgbr:GP_SuperFluffyForce ;
+    rdfs:label "Post-mortem: Super Fluffy Force"@pt .
+pmgbr:Studio_EquipeMadAcademiaPDJ a pmgbr:IndependentStudio ; pmgbr:studioName "Equipe Mad (Academia PDJ)" .
+pmgbr:Studio_EquipeMadAcademiaPDJ pmgbr:developedGame pmgbr:PM_SuperFluffyForce .
+pmgbr:Failure_SuperFluffyForce a pmgbr:ScopeFailure ;
+    pmgbr:description "Restrição de tempo da maratona (12 semanas) exigiu conter a ambição do projeto." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:reportedIn pmgbr:PM_SuperFluffyForce .
+pmgbr:GP_SuperFluffyForce a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Planejamento de escopo segundo o tempo disponível, com escolha de gênero (plataforma de ação) compatível." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:mitigates pmgbr:Vuln_SuperFluffyForce ;
+    pmgbr:preventsRecurrence pmgbr:Failure_SuperFluffyForce;
+    pmgbr:reportedIn pmgbr:PM_SuperFluffyForce .
+
+### A Ira de Draco
+pmgbr:PM_IraDeDraco a pmgbr:PostMortem ;
+    pmgbr:gameName "A Ira de Draco" ;
+    pmgbr:publicationYear "2020"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_IraDeDraco ;
+    pmgbr:hasGoodPractice pmgbr:GP_IraDeDraco ;
+    rdfs:label "Post-mortem: A Ira de Draco"@pt .
+pmgbr:Studio_FATECSaoCaetanodoSul a pmgbr:IndependentStudio ; pmgbr:studioName "FATEC Sao Caetano do Sul" .
+pmgbr:Studio_FATECSaoCaetanodoSul pmgbr:developedGame pmgbr:PM_IraDeDraco .
+pmgbr:Failure_IraDeDraco a pmgbr:ProductFailure ;
+    pmgbr:description "Desafios de desenvolvimento de um infinite runner em Construct 2 em projeto de TCC individual." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:reportedIn pmgbr:PM_IraDeDraco .
+pmgbr:GP_IraDeDraco a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Documentação completa do projeto (GDD e histórico de revisões)." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_IraDeDraco ;
+    pmgbr:preventsRecurrence pmgbr:Failure_IraDeDraco;
+    pmgbr:reportedIn pmgbr:PM_IraDeDraco .
+
+### The Last Demon
+pmgbr:PM_TheLastDemon a pmgbr:PostMortem ;
+    pmgbr:gameName "The Last Demon" ;
+    pmgbr:publicationYear "2016"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam true ;
+    pmgbr:belongsToDimension pmgbr:Dim_ProjectMetadata ;
+    pmgbr:hasFailure pmgbr:Failure_TheLastDemon ;
+    pmgbr:hasGoodPractice pmgbr:GP_TheLastDemon ;
+    rdfs:label "Post-mortem: The Last Demon"@pt .
+pmgbr:Studio_IapoisGameStudio a pmgbr:IndependentStudio ; pmgbr:studioName "Iapois Game Studio" .
+pmgbr:Studio_IapoisGameStudio pmgbr:developedGame pmgbr:PM_TheLastDemon .
+pmgbr:Failure_TheLastDemon a pmgbr:ProjectFailure ;
+    pmgbr:description "Prazo extremamente apertado (10 dias) elevou o risco de não concluir o jogo." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:reportedIn pmgbr:PM_TheLastDemon .
+pmgbr:GP_TheLastDemon a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Documentação das ideias em GDD, divisão clara de papéis e produção de presskit e site." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_TheLastDemon ;
+    pmgbr:preventsRecurrence pmgbr:Failure_TheLastDemon;
+    pmgbr:reportedIn pmgbr:PM_TheLastDemon .
+
+### OlymPlanets
+pmgbr:PM_OlymPlanets a pmgbr:PostMortem ;
+    pmgbr:gameName "OlymPlanets" ;
+    pmgbr:publicationYear "2014"^^xsd:integer ;
+    pmgbr:fundingType "SemRemuneracao" ;
+    pmgbr:isGameJam true ;
+    pmgbr:belongsToDimension pmgbr:Dim_ProjectMetadata ;
+    pmgbr:hasFailure pmgbr:Failure_OlymPlanets ;
+    pmgbr:hasGoodPractice pmgbr:GP_OlymPlanets ;
+    rdfs:label "Post-mortem: OlymPlanets"@pt .
+pmgbr:Failure_OlymPlanets a pmgbr:ScopeFailure ;
+    pmgbr:description "Maior erro foi tentar desenvolver demais para o tempo da jam (72h)." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:reportedIn pmgbr:PM_OlymPlanets .
+pmgbr:GP_OlymPlanets a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Jogo completo, sem bugs e sem features faltando, com ideia de propósito cumprida." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:mitigates pmgbr:Vuln_OlymPlanets ;
+    pmgbr:preventsRecurrence pmgbr:Failure_OlymPlanets;
+    pmgbr:reportedIn pmgbr:PM_OlymPlanets .
+
+### Pequenos Monstros
+pmgbr:PM_PequenosMonstros a pmgbr:PostMortem ;
+    pmgbr:gameName "Pequenos Monstros" ;
+    pmgbr:publicationYear "2016"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_PequenosMonstros ;
+    pmgbr:hasGoodPractice pmgbr:GP_PequenosMonstros ;
+    rdfs:label "Post-mortem: Pequenos Monstros"@pt .
+pmgbr:Studio_EstudioAcademiaPDJ a pmgbr:IndependentStudio ; pmgbr:studioName "Estudio (Academia PDJ)" .
+pmgbr:Studio_EstudioAcademiaPDJ pmgbr:developedGame pmgbr:PM_PequenosMonstros .
+pmgbr:Failure_PequenosMonstros a pmgbr:ProjectFailure ;
+    pmgbr:description "Limitações de tempo do formato acadêmico para um jogo educativo de matemática." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:reportedIn pmgbr:PM_PequenosMonstros .
+pmgbr:GP_PequenosMonstros a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Comunicação remota eficaz (Skype/WhatsApp) e decisões colaborativas com liberdade de expor ideias." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:mitigates pmgbr:Vuln_PequenosMonstros ;
+    pmgbr:preventsRecurrence pmgbr:Failure_PequenosMonstros;
+    pmgbr:reportedIn pmgbr:PM_PequenosMonstros .
+
+### Call of Coronga
+pmgbr:PM_CallOfCoronga a pmgbr:PostMortem ;
+    pmgbr:gameName "Call of Coronga" ;
+    pmgbr:publicationYear "2020"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_CallOfCoronga ;
+    pmgbr:hasGoodPractice pmgbr:GP_CallOfCoronga ;
+    rdfs:label "Post-mortem: Call of Coronga"@pt .
+pmgbr:Studio_MushRoomAngelsGames a pmgbr:IndependentStudio ; pmgbr:studioName "MushRoom Angels Games" .
+pmgbr:Studio_MushRoomAngelsGames pmgbr:developedGame pmgbr:PM_CallOfCoronga .
+pmgbr:Failure_CallOfCoronga a pmgbr:MarketingFailure ;
+    pmgbr:description "Público pequeno apesar do esforço de divulgação; builds longas (15 min) dificultaram testes." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Marketing ;
+    pmgbr:reportedIn pmgbr:PM_CallOfCoronga .
+pmgbr:GP_CallOfCoronga a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Cuidado com a conexão entre código e objetos 3D para evitar bugs, com cenários e animações elaborados." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:mitigates pmgbr:Vuln_CallOfCoronga ;
+    pmgbr:preventsRecurrence pmgbr:Failure_CallOfCoronga;
+    pmgbr:reportedIn pmgbr:PM_CallOfCoronga .
+
+### Heroes of Andromeda
+pmgbr:PM_HeroesOfAndromeda a pmgbr:PostMortem ;
+    pmgbr:gameName "Heroes of Andromeda" ;
+    pmgbr:publicationYear "2016"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_HeroesOfAndromeda ;
+    pmgbr:hasGoodPractice pmgbr:GP_HeroesOfAndromeda ;
+    rdfs:label "Post-mortem: Heroes of Andromeda"@pt .
+pmgbr:Studio_CrazyDino a pmgbr:IndependentStudio ; pmgbr:studioName "Crazy Dino" .
+pmgbr:Studio_CrazyDino pmgbr:developedGame pmgbr:PM_HeroesOfAndromeda .
+pmgbr:Failure_HeroesOfAndromeda a pmgbr:ProjectFailure ;
+    pmgbr:description "Disponibilidade restrita de um membro-chave (apenas manhãs/noites) atrasou a produção das artes." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:reportedIn pmgbr:PM_HeroesOfAndromeda .
+pmgbr:GP_HeroesOfAndromeda a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Brainstorm documentado em GDD e organização do trabalho com Trello." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_HeroesOfAndromeda ;
+    pmgbr:preventsRecurrence pmgbr:Failure_HeroesOfAndromeda;
+    pmgbr:reportedIn pmgbr:PM_HeroesOfAndromeda .
+pmgbr:Chain_HeroesOfAndromeda a pmgbr:CausalChain ;
+    pmgbr:description "Indisponibilidade de horário de um integrante-chave atrasou a entrega das artes do jogo." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Causality ;
+    pmgbr:reportedIn pmgbr:PM_HeroesOfAndromeda .
+
+### Where's My Helmet
+pmgbr:PM_WheresMyHelmet a pmgbr:PostMortem ;
+    pmgbr:gameName "Where's My Helmet" ;
+    pmgbr:publicationYear "2018"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_WheresMyHelmet ;
+    pmgbr:hasGoodPractice pmgbr:GP_WheresMyHelmet ;
+    rdfs:label "Post-mortem: Where's My Helmet"@pt .
+pmgbr:Studio_MegaBossGameStudio a pmgbr:IndependentStudio ; pmgbr:studioName "Mega Boss Game Studio" .
+pmgbr:Studio_MegaBossGameStudio pmgbr:developedGame pmgbr:PM_WheresMyHelmet .
+pmgbr:Failure_WheresMyHelmet a pmgbr:ProductFailure ;
+    pmgbr:description "Curva de dificuldade mal calibrada e escopo/deadline imprecisos por inexperiência no gênero e plataforma." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:reportedIn pmgbr:PM_WheresMyHelmet .
+pmgbr:GP_WheresMyHelmet a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Divulgação desde o início (fanpage, grupos e participação no Greenlight) para formar público." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Marketing ;
+    pmgbr:mitigates pmgbr:Vuln_WheresMyHelmet ;
+    pmgbr:preventsRecurrence pmgbr:Failure_WheresMyHelmet;
+    pmgbr:reportedIn pmgbr:PM_WheresMyHelmet .
+
+### Deathfense
+pmgbr:PM_Deathfense a pmgbr:PostMortem ;
+    pmgbr:gameName "Deathfense" ;
+    pmgbr:publicationYear "2017"^^xsd:integer ;
+    pmgbr:fundingType "SemRemuneracao" ;
+    pmgbr:isGameJam true ;
+    pmgbr:belongsToDimension pmgbr:Dim_ProjectMetadata ;
+    pmgbr:hasFailure pmgbr:Failure_Deathfense ;
+    pmgbr:hasGoodPractice pmgbr:GP_Deathfense ;
+    rdfs:label "Post-mortem: Deathfense"@pt .
+pmgbr:Studio_LucasMeneses a pmgbr:IndependentStudio ; pmgbr:studioName "Lucas Meneses" .
+pmgbr:Studio_LucasMeneses pmgbr:developedGame pmgbr:PM_Deathfense .
+pmgbr:Failure_Deathfense a pmgbr:ProductFailure ;
+    pmgbr:description "Limitações da versão gratuita do Construct 2 (100 eventos) geraram retrabalho, bugs e curva de dificuldade abrupta." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:reportedIn pmgbr:PM_Deathfense .
+pmgbr:GP_Deathfense a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Solução criativa sob restrição (uso do mouse como input) e bom trabalho em equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:mitigates pmgbr:Vuln_Deathfense ;
+    pmgbr:preventsRecurrence pmgbr:Failure_Deathfense;
+    pmgbr:reportedIn pmgbr:PM_Deathfense .
+
+### I AM TIME BOMB
+pmgbr:PM_IAmTimeBomb a pmgbr:PostMortem ;
+    pmgbr:gameName "I AM TIME BOMB" ;
+    pmgbr:publicationYear "2013"^^xsd:integer ;
+    pmgbr:fundingType "SemRemuneracao" ;
+    pmgbr:isGameJam true ;
+    pmgbr:belongsToDimension pmgbr:Dim_ProjectMetadata ;
+    pmgbr:hasFailure pmgbr:Failure_IAmTimeBomb ;
+    pmgbr:hasGoodPractice pmgbr:GP_IAmTimeBomb ;
+    rdfs:label "Post-mortem: I AM TIME BOMB"@pt .
+pmgbr:Studio_LucasMillan a pmgbr:IndependentStudio ; pmgbr:studioName "Lucas Millan" .
+pmgbr:Studio_LucasMillan pmgbr:developedGame pmgbr:PM_IAmTimeBomb .
+pmgbr:Failure_IAmTimeBomb a pmgbr:ScopeFailure ;
+    pmgbr:description "Gestão de escopo apertada no ciclo de 48h da game jam (Ludum Dare 27)." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:reportedIn pmgbr:PM_IAmTimeBomb .
+pmgbr:GP_IAmTimeBomb a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Lições de scope management aplicadas ao contexto de game jam." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_IAmTimeBomb ;
+    pmgbr:preventsRecurrence pmgbr:Failure_IAmTimeBomb;
+    pmgbr:reportedIn pmgbr:PM_IAmTimeBomb .
+
+### No Math Cards
+pmgbr:PM_NoMathCards a pmgbr:PostMortem ;
+    pmgbr:gameName "No Math Cards" ;
+    pmgbr:publicationYear "2016"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_NoMathCards ;
+    pmgbr:hasGoodPractice pmgbr:GP_NoMathCards ;
+    rdfs:label "Post-mortem: No Math Cards"@pt .
+pmgbr:Studio_FiveHeadsStudio a pmgbr:IndependentStudio ; pmgbr:studioName "Five Heads Studio" .
+pmgbr:Studio_FiveHeadsStudio pmgbr:developedGame pmgbr:PM_NoMathCards .
+pmgbr:Failure_NoMathCards a pmgbr:ScopeFailure ;
+    pmgbr:description "GDD concluído tardiamente, apenas após o protótipo e os testes iniciais." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:reportedIn pmgbr:PM_NoMathCards .
+pmgbr:GP_NoMathCards a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Ferramentas de apoio (Visual Studio para debug, Hello Sign para acordos) e GDD que alinhou a equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:mitigates pmgbr:Vuln_NoMathCards ;
+    pmgbr:preventsRecurrence pmgbr:Failure_NoMathCards;
+    pmgbr:reportedIn pmgbr:PM_NoMathCards .
+
+### Combo Nuts
+pmgbr:PM_ComboNuts a pmgbr:PostMortem ;
+    pmgbr:gameName "Combo Nuts" ;
+    pmgbr:publicationYear "2013"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_ComboNuts ;
+    pmgbr:hasGoodPractice pmgbr:GP_ComboNuts ;
+    rdfs:label "Post-mortem: Combo Nuts"@pt .
+pmgbr:Studio_AplayStudios a pmgbr:IndependentStudio ; pmgbr:studioName "Aplay Studios" .
+pmgbr:Studio_AplayStudios pmgbr:developedGame pmgbr:PM_ComboNuts .
+pmgbr:Failure_ComboNuts a pmgbr:ProjectFailure ;
+    pmgbr:description "Ritmo de produção inconstante por dedicação variável da equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:reportedIn pmgbr:PM_ComboNuts .
+pmgbr:GP_ComboNuts a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Pipeline de ferramentas (Google Docs, Trello, Dropbox, BitBucket) e balanceamento/QA contínuos." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:mitigates pmgbr:Vuln_ComboNuts ;
+    pmgbr:preventsRecurrence pmgbr:Failure_ComboNuts;
+    pmgbr:reportedIn pmgbr:PM_ComboNuts .
+
+### Hungrymons
+pmgbr:PM_Hungrymons a pmgbr:PostMortem ;
+    pmgbr:gameName "Hungrymons" ;
+    pmgbr:publicationYear "2015"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_Hungrymons ;
+    pmgbr:hasGoodPractice pmgbr:GP_Hungrymons ;
+    rdfs:label "Post-mortem: Hungrymons"@pt .
+pmgbr:Failure_Hungrymons a pmgbr:ScopeFailure ;
+    pmgbr:description "Falta de planejamento e documentação (sem GDD), somada à curva da engine e à dificuldade de conciliar tempo." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:reportedIn pmgbr:PM_Hungrymons .
+pmgbr:GP_Hungrymons a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Comunicação fluida e decisões por consenso, sem desgaste, em um primeiro projeto." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:mitigates pmgbr:Vuln_Hungrymons ;
+    pmgbr:preventsRecurrence pmgbr:Failure_Hungrymons;
+    pmgbr:reportedIn pmgbr:PM_Hungrymons .
+pmgbr:Chain_Hungrymons a pmgbr:CausalChain ;
+    pmgbr:description "A ausência de GDD e de planejamento formal levou a instabilidade de escopo no primeiro projeto da equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Causality ;
+    pmgbr:reportedIn pmgbr:PM_Hungrymons .
+
+### Sou Sustentável
+pmgbr:PM_SouSustentavel a pmgbr:PostMortem ;
+    pmgbr:gameName "Sou Sustentável" ;
+    pmgbr:publicationYear "2013"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_SouSustentavel ;
+    pmgbr:hasGoodPractice pmgbr:GP_SouSustentavel ;
+    rdfs:label "Post-mortem: Sou Sustentável"@pt .
+pmgbr:Studio_OkamotoGameProductions a pmgbr:IndependentStudio ; pmgbr:studioName "Okamoto Game Productions" .
+pmgbr:Studio_OkamotoGameProductions pmgbr:developedGame pmgbr:PM_SouSustentavel .
+pmgbr:Failure_SouSustentavel a pmgbr:ProjectFailure ;
+    pmgbr:description "Criação das imagens/arte demandou muito mais tempo que o previsto." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:reportedIn pmgbr:PM_SouSustentavel .
+pmgbr:GP_SouSustentavel a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Aprendizado e adoção de Game Design Document cobrindo game e level design." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_SouSustentavel ;
+    pmgbr:preventsRecurrence pmgbr:Failure_SouSustentavel;
+    pmgbr:reportedIn pmgbr:PM_SouSustentavel .
+
+### Teharth Prologue
+pmgbr:PM_TeharthPrologue a pmgbr:PostMortem ;
+    pmgbr:gameName "Teharth Prologue" ;
+    pmgbr:publicationYear "2015"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_TeharthPrologue ;
+    pmgbr:hasGoodPractice pmgbr:GP_TeharthPrologue ;
+    rdfs:label "Post-mortem: Teharth Prologue"@pt .
+pmgbr:Studio_TeharthStudios a pmgbr:IndependentStudio ; pmgbr:studioName "Teharth Studios" .
+pmgbr:Studio_TeharthStudios pmgbr:developedGame pmgbr:PM_TeharthPrologue .
+pmgbr:Failure_TeharthPrologue a pmgbr:ProjectFailure ;
+    pmgbr:description "Falta de artistas e atrasos por membros em final de semestre; mudanças frequentes geraram retrabalho." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:reportedIn pmgbr:PM_TeharthPrologue .
+pmgbr:GP_TeharthPrologue a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Membros aprenderem um pouco de outras áreas melhorou a comunicação na equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:mitigates pmgbr:Vuln_TeharthPrologue ;
+    pmgbr:preventsRecurrence pmgbr:Failure_TeharthPrologue;
+    pmgbr:reportedIn pmgbr:PM_TeharthPrologue .
+pmgbr:Chain_TeharthPrologue a pmgbr:CausalChain ;
+    pmgbr:description "Mudanças frequentes de requisitos geraram retrabalho, frustração e conflitos ao longo do projeto." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Causality ;
+    pmgbr:reportedIn pmgbr:PM_TeharthPrologue .
+
+### Little Red Running Hood
+pmgbr:PM_LittleRedRunningHood a pmgbr:PostMortem ;
+    pmgbr:gameName "Little Red Running Hood" ;
+    pmgbr:publicationYear "2013"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_LittleRedRunningHood ;
+    pmgbr:hasGoodPractice pmgbr:GP_LittleRedRunningHood ;
+    rdfs:label "Post-mortem: Little Red Running Hood"@pt .
+pmgbr:Failure_LittleRedRunningHood a pmgbr:MarketingFailure ;
+    pmgbr:description "Baixas vendas e falha financeira; otimismo excessivo e jogo sem visibilidade no lançamento." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Marketing ;
+    pmgbr:reportedIn pmgbr:PM_LittleRedRunningHood .
+pmgbr:GP_LittleRedRunningHood a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Reconhecimento da necessidade de um GDD claro e de papéis bem definidos na equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_LittleRedRunningHood ;
+    pmgbr:preventsRecurrence pmgbr:Failure_LittleRedRunningHood;
+    pmgbr:reportedIn pmgbr:PM_LittleRedRunningHood .
+
+### Comic Sans
+pmgbr:PM_ComicSans a pmgbr:PostMortem ;
+    pmgbr:gameName "Comic Sans" ;
+    pmgbr:publicationYear "2019"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_ComicSans ;
+    pmgbr:hasGoodPractice pmgbr:GP_ComicSans ;
+    rdfs:label "Post-mortem: Comic Sans"@pt .
+pmgbr:Studio_FoGICMCUSP a pmgbr:IndependentStudio ; pmgbr:studioName "FoG ICMC-USP" .
+pmgbr:Studio_FoGICMCUSP pmgbr:developedGame pmgbr:PM_ComicSans .
+pmgbr:Failure_ComicSans a pmgbr:ProductFailure ;
+    pmgbr:description "Falta de tempo deixou conteúdo incompleto (padrões de ataque de chefe ausentes)." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:reportedIn pmgbr:PM_ComicSans .
+pmgbr:GP_ComicSans a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Escopo pequeno desde a concepção, identidade visual forte e equipe motivada e organizada." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:mitigates pmgbr:Vuln_ComicSans ;
+    pmgbr:preventsRecurrence pmgbr:Failure_ComicSans;
+    pmgbr:reportedIn pmgbr:PM_ComicSans .
+
+### Cat-Fly
+pmgbr:PM_CatFly a pmgbr:PostMortem ;
+    pmgbr:gameName "Cat-Fly" ;
+    pmgbr:publicationYear "2014"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_CatFly ;
+    pmgbr:hasGoodPractice pmgbr:GP_CatFly ;
+    rdfs:label "Post-mortem: Cat-Fly"@pt .
+pmgbr:Studio_CRGameStudio a pmgbr:IndependentStudio ; pmgbr:studioName "CR Game Studio" .
+pmgbr:Studio_CRGameStudio pmgbr:developedGame pmgbr:PM_CatFly .
+pmgbr:Failure_CatFly a pmgbr:MarketingFailure ;
+    pmgbr:description "Sem recursos financeiros para publicidade, a divulgação tornou-se um grande problema." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Marketing ;
+    pmgbr:reportedIn pmgbr:PM_CatFly .
+pmgbr:GP_CatFly a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Publicar o jogo para vivenciar e aprender todo o ciclo de vida do produto." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_CatFly ;
+    pmgbr:preventsRecurrence pmgbr:Failure_CatFly;
+    pmgbr:reportedIn pmgbr:PM_CatFly .
+
+### Trio Adventures
+pmgbr:PM_TrioAdventures a pmgbr:PostMortem ;
+    pmgbr:gameName "Trio Adventures" ;
+    pmgbr:publicationYear "2021"^^xsd:integer ;
+    pmgbr:fundingType "SemRemuneracao" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_TrioAdventures ;
+    pmgbr:hasGoodPractice pmgbr:GP_TrioAdventures ;
+    rdfs:label "Post-mortem: Trio Adventures"@pt .
+pmgbr:Studio_Fase9Studios a pmgbr:IndependentStudio ; pmgbr:studioName "Fase 9 Studios" .
+pmgbr:Studio_Fase9Studios pmgbr:developedGame pmgbr:PM_TrioAdventures .
+pmgbr:Failure_TrioAdventures a pmgbr:ScopeFailure ;
+    pmgbr:description "Terminar um jogo grande sem apoio financeiro estendeu o desenvolvimento; escopo mal dimensionado por desconhecer as habilidades reais da equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:reportedIn pmgbr:PM_TrioAdventures .
+pmgbr:GP_TrioAdventures a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Uso da Construct (fácil de aprender) e presença em redes sociais para divulgação." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:mitigates pmgbr:Vuln_TrioAdventures ;
+    pmgbr:preventsRecurrence pmgbr:Failure_TrioAdventures;
+    pmgbr:reportedIn pmgbr:PM_TrioAdventures .
+pmgbr:Chain_TrioAdventures a pmgbr:CausalChain ;
+    pmgbr:description "Falta de noção das próprias habilidades dificultou dimensionar escopo e fixar e cumprir prazos." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Causality ;
+    pmgbr:reportedIn pmgbr:PM_TrioAdventures .
+
+### Fantasy Galaxy
+pmgbr:PM_FantasyGalaxy a pmgbr:PostMortem ;
+    pmgbr:gameName "Fantasy Galaxy" ;
+    pmgbr:publicationYear "2016"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam true ;
+    pmgbr:belongsToDimension pmgbr:Dim_ProjectMetadata ;
+    pmgbr:hasFailure pmgbr:Failure_FantasyGalaxy ;
+    pmgbr:hasGoodPractice pmgbr:GP_FantasyGalaxy ;
+    rdfs:label "Post-mortem: Fantasy Galaxy"@pt .
+pmgbr:Failure_FantasyGalaxy a pmgbr:ScopeFailure ;
+    pmgbr:description "Fazer tudo sozinho somado à inexperiência exigiu limitar fortemente o escopo." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:reportedIn pmgbr:PM_FantasyGalaxy .
+pmgbr:GP_FantasyGalaxy a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Limitar o escopo (jogo curto) e definir cronograma para não atrasar a finalização." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:mitigates pmgbr:Vuln_FantasyGalaxy ;
+    pmgbr:preventsRecurrence pmgbr:Failure_FantasyGalaxy;
+    pmgbr:reportedIn pmgbr:PM_FantasyGalaxy .
+
+### RGB Ninja
+pmgbr:PM_RGBNinja a pmgbr:PostMortem ;
+    pmgbr:gameName "RGB Ninja" ;
+    pmgbr:publicationYear "2011"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_RGBNinja ;
+    pmgbr:hasGoodPractice pmgbr:GP_RGBNinja ;
+    rdfs:label "Post-mortem: RGB Ninja"@pt .
+pmgbr:Failure_RGBNinja a pmgbr:MarketingFailure ;
+    pmgbr:description "Lançamento com bugs e ausência de marketing (apenas Twitter e Facebook) limitaram o alcance." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Marketing ;
+    pmgbr:reportedIn pmgbr:PM_RGBNinja .
+pmgbr:GP_RGBNinja a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Estratégia de submeter cedo à loja e corrigir o jogo durante o processo de aprovação." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:mitigates pmgbr:Vuln_RGBNinja ;
+    pmgbr:preventsRecurrence pmgbr:Failure_RGBNinja;
+    pmgbr:reportedIn pmgbr:PM_RGBNinja .
+
+### Don't Look Back
+pmgbr:PM_DontLookBack a pmgbr:PostMortem ;
+    pmgbr:gameName "Don't Look Back" ;
+    pmgbr:publicationYear "2018"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_DontLookBack ;
+    pmgbr:hasGoodPractice pmgbr:GP_DontLookBack ;
+    rdfs:label "Post-mortem: Don't Look Back"@pt .
+pmgbr:Studio_FATECAmericana pmgbr:developedGame pmgbr:PM_DontLookBack .
+pmgbr:Failure_DontLookBack a pmgbr:ProjectFailure ;
+    pmgbr:description "Tempo gasto aprendendo as ferramentas do zero deixou um prazo curto para a entrega." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:reportedIn pmgbr:PM_DontLookBack .
+pmgbr:GP_DontLookBack a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Uso de Scrum com sprints e equipe comprometida cumprindo as metas planejadas." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_DontLookBack ;
+    pmgbr:preventsRecurrence pmgbr:Failure_DontLookBack;
+    pmgbr:reportedIn pmgbr:PM_DontLookBack .
+
+### Distopia
+pmgbr:PM_Distopia a pmgbr:PostMortem ;
+    pmgbr:gameName "Distopia" ;
+    pmgbr:publicationYear "2018"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_Distopia ;
+    pmgbr:hasGoodPractice pmgbr:GP_Distopia ;
+    rdfs:label "Post-mortem: Distopia"@pt .
+pmgbr:Studio_FATECAmericana pmgbr:developedGame pmgbr:PM_Distopia .
+pmgbr:Failure_Distopia a pmgbr:ScopeFailure ;
+    pmgbr:description "Falta de comunicação e desânimo (faculdade/tempo) levaram à redução de funcionalidades." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:reportedIn pmgbr:PM_Distopia .
+pmgbr:GP_Distopia a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Equipe bem dividida (game designer, programador e duas artistas) e uso de ferramentas já conhecidas." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Team ;
+    pmgbr:mitigates pmgbr:Vuln_Distopia ;
+    pmgbr:preventsRecurrence pmgbr:Failure_Distopia;
+    pmgbr:reportedIn pmgbr:PM_Distopia .
+pmgbr:Chain_Distopia a pmgbr:CausalChain ;
+    pmgbr:description "Falhas de comunicação e desmotivação resultaram em corte de escopo e funcionalidades." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Causality ;
+    pmgbr:reportedIn pmgbr:PM_Distopia .
+
+### Alienimals
+pmgbr:PM_Alienimals a pmgbr:PostMortem ;
+    pmgbr:gameName "Alienimals" ;
+    pmgbr:publicationYear "2020"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_Alienimals ;
+    pmgbr:hasGoodPractice pmgbr:GP_Alienimals ;
+    rdfs:label "Post-mortem: Alienimals"@pt .
+pmgbr:Studio_FATECSaoCaetanodoSul pmgbr:developedGame pmgbr:PM_Alienimals .
+pmgbr:Failure_Alienimals a pmgbr:ProductFailure ;
+    pmgbr:description "Um problema técnico específico gerou a maior complexidade e frustração à equipe." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:reportedIn pmgbr:PM_Alienimals .
+pmgbr:GP_Alienimals a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Algoritmos simples para dar aos jogadores a percepção de inimigos inteligentes." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:preventsRecurrence pmgbr:Failure_Alienimals;
+    pmgbr:reportedIn pmgbr:PM_Alienimals .
+
+### Interceptadores
+pmgbr:PM_Interceptadores a pmgbr:PostMortem ;
+    pmgbr:gameName "Interceptadores" ;
+    pmgbr:publicationYear "2025"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_Interceptadores ;
+    pmgbr:hasGoodPractice pmgbr:GP_Interceptadores ;
+    rdfs:label "Post-mortem: Interceptadores"@pt .
+pmgbr:Studio_UFBAetal a pmgbr:IndependentStudio ; pmgbr:studioName "UFBA et al." .
+pmgbr:Studio_UFBAetal pmgbr:developedGame pmgbr:PM_Interceptadores .
+pmgbr:Failure_Interceptadores a pmgbr:ProductFailure ;
+    pmgbr:description "Desafios próprios da plataforma de realidade virtual e necessidade de testar várias versões em ambiente escolar." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:reportedIn pmgbr:PM_Interceptadores .
+pmgbr:GP_Interceptadores a pmgbr:TechnicalGoodPractice ;
+    pmgbr:description "Compartilhamento sistemático de aprendizados de game design, programação e arte para projetos de VR futuros." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Development ;
+    pmgbr:mitigates pmgbr:Vuln_Interceptadores ;
+    pmgbr:preventsRecurrence pmgbr:Failure_Interceptadores;
+    pmgbr:reportedIn pmgbr:PM_Interceptadores .
+
+### Jogo educativo sobre valores éticos e morais
+pmgbr:PM_JogoValoresEticos a pmgbr:PostMortem ;
+    pmgbr:gameName "Jogo educativo sobre valores éticos e morais" ;
+    pmgbr:publicationYear "2025"^^xsd:integer ;
+    pmgbr:fundingType "ApoioInstitucional" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_JogoValoresEticos ;
+    pmgbr:hasGoodPractice pmgbr:GP_JogoValoresEticos ;
+    rdfs:label "Post-mortem: Jogo educativo sobre valores éticos e morais"@pt .
+pmgbr:Studio_PUCMinas a pmgbr:IndependentStudio ; pmgbr:studioName "PUC Minas" .
+pmgbr:Studio_PUCMinas pmgbr:developedGame pmgbr:PM_JogoValoresEticos .
+pmgbr:Failure_JogoValoresEticos a pmgbr:ProductFailure ;
+    pmgbr:description "Desafios de traduzir conteúdo de ética e moral em estrutura jogável para crianças e adolescentes." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Product ;
+    pmgbr:reportedIn pmgbr:PM_JogoValoresEticos .
+pmgbr:GP_JogoValoresEticos a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Uso de Design Thinking aplicado à educação para conduzir o desenvolvimento." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_JogoValoresEticos ;
+    pmgbr:preventsRecurrence pmgbr:Failure_JogoValoresEticos;
+    pmgbr:reportedIn pmgbr:PM_JogoValoresEticos .
+
+### ToteMonstros
+pmgbr:PM_ToteMonstros a pmgbr:PostMortem ;
+    pmgbr:gameName "ToteMonstros" ;
+    pmgbr:publicationYear "2025"^^xsd:integer ;
+    pmgbr:fundingType "CapitalProprio" ;
+    pmgbr:isGameJam false ;
+    pmgbr:hasFailure pmgbr:Failure_ToteMonstros ;
+    pmgbr:hasGoodPractice pmgbr:GP_ToteMonstros ;
+    rdfs:label "Post-mortem: ToteMonstros"@pt .
+pmgbr:Studio_LUDESCOPPEUFRJ a pmgbr:IndependentStudio ; pmgbr:studioName "LUDES/COPPE-UFRJ" .
+pmgbr:Studio_LUDESCOPPEUFRJ pmgbr:developedGame pmgbr:PM_ToteMonstros .
+pmgbr:Failure_ToteMonstros a pmgbr:ProjectFailure ;
+    pmgbr:description "Tensões entre visão autoral e demandas mercadológicas e riscos financeiros na transição de autoria independente para produção em larga escala." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Resources ;
+    pmgbr:reportedIn pmgbr:PM_ToteMonstros .
+pmgbr:GP_ToteMonstros a pmgbr:OrganizationalGoodPractice ;
+    pmgbr:description "Documentação rica do processo (memórias, protótipos, playtests e dados de festivais) permitindo triangulação." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Organization ;
+    pmgbr:mitigates pmgbr:Vuln_ToteMonstros ;
+    pmgbr:preventsRecurrence pmgbr:Failure_ToteMonstros;
+    pmgbr:reportedIn pmgbr:PM_ToteMonstros .
+pmgbr:Chain_ToteMonstros a pmgbr:CausalChain ;
+    pmgbr:description "Tensões entre visão autoral e demandas de mercado moldaram o desfecho do projeto e o retorno da propriedade intelectual aos criadores." ;
+    pmgbr:belongsToDimension pmgbr:Dim_Causality ;
+    pmgbr:reportedIn pmgbr:PM_ToteMonstros .
